@@ -22,7 +22,7 @@ h1{font:300 clamp(42px,5.6vw,66px)/1.04 var(--atp-display);letter-spacing:-1.8px
 form{margin-top:28px;padding:26px;background:linear-gradient(135deg,#191c1d,#0b0d0e);border:1px solid #303536;border-radius:10px;box-shadow:0 8px 24px #0002}
 fieldset{min-width:0;padding:0;border:0;margin:0 0 12px}legend{margin:0 0 8px}legend,label{font-weight:600}label{display:block}label span,.hint{color:var(--atp-muted);font-weight:400}.hint{font-size:13px;margin:4px 0 0}.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.5fr);gap:12px}
 input,select,textarea{display:block;width:100%;min-width:0;min-height:44px;margin:5px 0 14px;padding:8px 9px;border:1px solid #3a4243;border-radius:var(--atp-radius);background:#181c1d;color:var(--atp-ink);font:inherit}input::placeholder,textarea::placeholder{color:var(--atp-muted)}textarea{resize:vertical}
-button{min-height:44px;padding:8px 0;border:0;background:none;font:inherit;font-weight:500;cursor:pointer}button:disabled{color:var(--atp-muted);cursor:not-allowed}a,button{color:var(--atp-accent);text-decoration:underline;text-decoration-color:#00e1e955;text-decoration-thickness:1px;text-underline-offset:6px}a:hover,button:not(:disabled):hover{color:var(--atp-ink);text-decoration-color:currentColor}#submit{font-size:16px}#copy{margin-left:10px} :focus-visible{outline:2px solid var(--atp-brand-cyan);outline-offset:2px}
+button{min-height:44px;padding:8px 0;border:0;background:none;font:inherit;font-weight:500;cursor:pointer}button:disabled{color:var(--atp-muted);cursor:not-allowed}a,button{color:var(--atp-accent);text-decoration:underline;text-decoration-color:#00e1e955;text-decoration-thickness:1px;text-underline-offset:6px}a:hover,button:not(:disabled):hover{color:var(--atp-ink);text-decoration-color:currentColor}#submit{font-size:16px}:focus-visible{outline:2px solid var(--atp-brand-cyan);outline-offset:2px}
 #status:empty{display:none}#status{margin:10px 0 0;padding:8px 10px;background:var(--atp-tint);border-left:2px solid var(--atp-accent)}#status.error{border-color:var(--atp-brand-amber)}section{margin-top:26px;padding-top:17px;border-top:1px solid var(--atp-line)}section h2{font:400 23px/1.2 var(--atp-display);margin:0}section p{color:var(--atp-muted);margin:8px 0}
 @media(max-width:760px){.wrap{padding:0 24px}.atp-logo{gap:16px}.atp-mark{width:78px;height:32px}.atp-wordmark{padding-left:16px;font-size:10px;letter-spacing:2.8px}.atp-nav{gap:22px}}
 @media(max-width:600px){.atp-header{flex-wrap:wrap;gap:18px;padding:24px 0 20px}.atp-nav{width:100%;gap:26px}.atp-nav a{min-height:40px;padding:9px 0;font-size:13px}.atp-wordmark{font-size:11px;letter-spacing:3px}main{padding-top:34px}.row{grid-template-columns:1fr;gap:0}input,select,textarea{font-size:16px}form{padding:18px}}
@@ -47,7 +47,7 @@ button{min-height:44px;padding:8px 0;border:0;background:none;font:inherit;font-
 <p id="status" role="status" tabindex="-1"></p>
 <noscript><p>Enable JavaScript to use this form, or email support below.</p></noscript>
 </form>
-<section aria-label="Other ways to report"><h2>Other ways to report</h2><p><a id="mail" href="mailto:support@alltheplugins.com">support@alltheplugins.com</a> <button type="button" id="copy">Copy email address</button> <span id="copy-status" role="status"></span></p>
+<section aria-label="Other ways to report"><h2>Other ways to report</h2><p><a id="mail" href="mailto:support@alltheplugins.com">support@alltheplugins.com</a></p>
 <p><a href="https://github.com/alltheplugins/all-the-plugins/issues/new">Open a public GitHub issue</a> (GitHub sign-in required).</p></section>
 </main></div><script>'use strict';
 const el = id => document.getElementById(id);
@@ -92,7 +92,4 @@ el('report').addEventListener('submit',async ev=>{
     status('Could not confirm receipt. Your report is still here. You can retry or email support below.','error');
   } finally { clearTimeout(timeout); busy=false; el('submit').disabled=false; el('submit').textContent='Submit issue'; }
 });
-el('copy').addEventListener('click',async()=>{
-  try { await navigator.clipboard.writeText(el('mail').textContent); el('copy-status').textContent='Email address copied.'; }
-  catch { const range=document.createRange(); range.selectNodeContents(el('mail')); getSelection().removeAllRanges(); getSelection().addRange(range); el('copy-status').textContent='Email address selected. Copy it with your device.'; }
-});</script></body></html>
+</script></body></html>
