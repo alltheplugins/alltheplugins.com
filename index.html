@@ -2021,7 +2021,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
    const license=mainLicense(source);
    const overview=$('#atp-panel-overview');
    setMarkdown(overview,sectionBody(source,'Overview').trim()||pluginOverviews[plugin.doc]||[plugin.description||plugin.summary,'Explore its sound on individual tracks or in your mix.'].join(' '));
-       const releaseNotes=['ATP-CLEANUP.md','ATP-SMOOTH-E.md','ATP-FINISH.md'].includes(plugin.doc)?sectionBody(source,'Release notes').trim():'';
+       const releaseNotes=['ATP-CLEANUP.md','ATP-SMOOTH-E.md','ATP-FINISH.md','ATP-TINY-TOASTER.md','ATP-REDUX-AXX.md'].includes(plugin.doc)?sectionBody(source,'Release notes').trim():'';
     if(releaseNotes){const section=document.createElement('section');section.className='atp-release-notes';setMarkdown(section,'# Release notes\n---\n'+releaseNotes);overview.append(section);}
 
    const controls=$('#atp-panel-controls');
