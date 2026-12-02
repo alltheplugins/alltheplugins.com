@@ -818,6 +818,21 @@ body{background:#0b0c0d}
    <nav class="atp-nav" aria-label="Main navigation"><button type="button" class="cursor-interaction" data-page="home">Plugins</button><button type="button" class="atp-about atp-current cursor-interaction" data-page="about" aria-current="page">About</button><a class="cursor-interaction" href="#/contribute" data-page="contribute">Contribute</a><a class="cursor-interaction" href="/report/">Report an issue</a></nav>
   </header>
   <main id="atp-home">
+<section class="atp-updates" aria-labelledby="atp-updates-title" id="atp-updates">
+ <div>
+  <h2 id="atp-updates-title">Get ATP updates</h2>
+  <p>New plug-ins and important updates, straight to your inbox.</p>
+ </div>
+ <form id="atp-updates-form" action="https://script.google.com/macros/s/AKfycbyEXfpyUWkKM0htQcgBLrtcHPQgH3RqOaedRw9tMXXkaxoRWIBe-S45u64Io-iymU89HA/exec" method="post">
+  <input type="hidden" name="op" value="signup">
+  <div class="atp-updates-trap" aria-hidden="true"><label for="atp-updates-site-check">Leave blank</label><input id="atp-updates-site-check" name="site_check" tabindex="-1" autocomplete="off"></div>
+  <div class="atp-updates-controls">
+   <input id="atp-updates-email" type="email" name="email" aria-label="Email address" placeholder="you@example.com" aria-describedby="atp-updates-note" maxlength="254" autocomplete="email" required>
+   <button type="submit">Sign me up</button>
+  </div>
+  <p id="atp-updates-note" class="atp-updates-note">Privacy guaranteed. Unsubscribe anytime.</p>
+ </form>
+</section>
    <section class="atp-support-hero" aria-label="Plugin support">
     <div><p class="atp-eyebrow">ATP SUPPORT</p><p>Found a bug or having trouble with a plugin? Please let me know so I can fix it.</p></div>
     <a class="atp-support-cta" href="/report/">Report an issue</a>
@@ -931,21 +946,6 @@ Put G++ up against your favorite buss compressor and judge it by what you hear. 
 @media(max-width:660px){#atp-preview .atp-updates{grid-template-columns:1fr;gap:18px;margin-block:40px}
 #atp-preview .atp-updates-controls{grid-template-columns:1fr}}
 </style>
-<section class="atp-updates" aria-labelledby="atp-updates-title" id="atp-updates">
- <div>
-  <h2 id="atp-updates-title">Get ATP updates</h2>
-  <p>New plug-ins and important updates, straight to your inbox.</p>
- </div>
- <form id="atp-updates-form" action="https://script.google.com/macros/s/AKfycbyEXfpyUWkKM0htQcgBLrtcHPQgH3RqOaedRw9tMXXkaxoRWIBe-S45u64Io-iymU89HA/exec" method="post">
-  <input type="hidden" name="op" value="signup">
-  <div class="atp-updates-trap" aria-hidden="true"><label for="atp-updates-site-check">Leave blank</label><input id="atp-updates-site-check" name="site_check" tabindex="-1" autocomplete="off"></div>
-  <div class="atp-updates-controls">
-   <input id="atp-updates-email" type="email" name="email" aria-label="Email address" placeholder="you@example.com" aria-describedby="atp-updates-note" maxlength="254" autocomplete="email" required>
-   <button type="submit">Sign me up</button>
-  </div>
-  <p id="atp-updates-note" class="atp-updates-note">Privacy guaranteed. Unsubscribe anytime.</p>
- </form>
-</section>
   </main>
   <main id="atp-detail" hidden>
    <section class="atp-detail-top"><div><nav class="atp-breadcrumb" aria-label="Breadcrumb"><ol><li><button type="button" class="atp-back cursor-interaction" data-page="home" data-detail-all>All plugins</button></li><li><button type="button" data-detail-category></button></li><li aria-current="page" data-detail-name></li></ol></nav><h1 id="plugin-title"></h1><span class="atp-beta-badge" data-release-status hidden>Beta</span><p></p></div></section>
