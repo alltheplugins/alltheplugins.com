@@ -911,7 +911,8 @@ Put G++ up against your favorite buss compressor and judge it by what you hear. 
  </label>
  <label class="atp-catalog-field atp-catalog-sort">Sort by
   <select id="atp-sort" aria-label="Sort plugins">
-   <option value="updated-desc">Newest first</option>
+   <option value="released-desc">Newest first</option>
+   <option value="updated-desc">Recently updated</option>
    <option value="name-asc">Name: A–Z</option><option value="name-desc">Name: Z–A</option>
    <option value="type-asc">Type: A–Z</option><option value="type-desc">Type: Z–A</option>
   </select>
@@ -1399,13 +1400,14 @@ if(__exports != exports)module.exports = exports;return module.exports}));
  }
  const analytics=createATPAnalytics(window,document,{"measurementId":"G-0KM0WZMB1Y","verified":true,"enhancedHistoryDisabled":true,"enhancedDownloadsDisabled":true,"otherAutomaticInteractionsDisabled":true,"singleTagOwner":true,"adsFeaturesDisabled":true,"consentMode":"basic"});
  window.ATPAnalytics=analytics;
- const state={plugins:[],category:'All',os:'All',format:'All',query:'',view:'grid',sort:'updated-desc',page:1,pageSize:12,current:null,request:0};
+ const state={plugins:[],category:'All',os:'All',format:'All',query:'',view:'grid',sort:'released-desc',page:1,pageSize:12,current:null,request:0};
  const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
  try {
   const saved=JSON.parse(localStorage.getItem('alltheplugins.catalog')||'{}');
   if(saved.viewDefaultVersion!==2){saved.view='grid';saved.viewDefaultVersion=2;localStorage.setItem('alltheplugins.catalog',JSON.stringify(saved));}
   if(['list','grid'].includes(saved.view))state.view=saved.view;
-  if(saved.sortVersion===1&&['updated-desc','name-asc','name-desc','type-asc','type-desc'].includes(saved.sort))state.sort=saved.sort;
+  const savedSort=saved.sortVersion===1&&saved.sort==='updated-desc'?'released-desc':saved.sort;
+  if([1,2].includes(saved.sortVersion)&&['released-desc','updated-desc','name-asc','name-desc','type-asc','type-desc'].includes(savedSort))state.sort=savedSort;
  }catch{/* Browsing works without persistent storage. */}
  // Temporarily withheld from this website. Restore only after release fixes are approved.
  const withheldSlugs=new Set(['relay-utility','fet-slap','fetsnap','demon-lock','demon-lock-xl']);
@@ -1801,7 +1803,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   try{return await request;}catch(error){cache.delete(plugin.doc);throw error;}
  }
  function savePreferences(){
-  try{localStorage.setItem('alltheplugins.catalog',JSON.stringify({view:state.view,sort:state.sort,sortVersion:1,viewDefaultVersion:2}));}catch{/* Storage is optional. */}
+  try{localStorage.setItem('alltheplugins.catalog',JSON.stringify({view:state.view,sort:state.sort,sortVersion:2,viewDefaultVersion:2}));}catch{/* Storage is optional. */}
  }
  function setView(view){
   state.view=view==='grid'?'grid':'list';
@@ -1832,6 +1834,10 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   }
  }
  function sortedPlugins(){
+  if(state.sort==='released-desc'){
+   const releasedAt=plugin=>releaseTimestamp(pluginActivity.firstPublishedAt[plugin.doc])||0;
+   return [...state.plugins].sort((a,b)=>releasedAt(b)-releasedAt(a)||collator.compare(a.name,b.name));
+  }
   if(state.sort==='updated-desc')return [...state.plugins].sort((a,b)=>(Date.parse(pluginActivity.updatedAt[b.doc])||0)-(Date.parse(pluginActivity.updatedAt[a.doc])||0)||collator.compare(a.name,b.name));
   const [field,direction]=state.sort.split('-'),sign=direction==='desc'?-1:1;
   const key=plugin=>field==='type'?plugin.category:plugin.name;
