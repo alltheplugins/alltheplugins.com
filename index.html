@@ -608,6 +608,9 @@ body{background:#0b0c0d}
 #atp-preview .atp-full-download,#atp-preview .atp-file-link,#atp-preview .atp-collection-download summary,#atp-preview .atp-collection-download a,#atp-preview .atp-primary{color:var(--atp-accent);text-decoration:underline;text-decoration-color:#00e1e955;text-decoration-thickness:1px;text-underline-offset:6px}
 #atp-preview .atp-detail-tabs{gap:26px;padding:16px 0}
 #atp-preview .atp-detail-tabs button{padding:10px 0;min-height:40px}
+#atp-preview .atp-changelog-group{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:26px 0 12px}
+#atp-preview .atp-changelog-group > :first-child{margin:0;overflow-wrap:anywhere}
+#atp-preview .atp-changelog-date{color:var(--atp-muted);font-size:13px;white-space:nowrap}
 #atp-preview .atp-full-card{background:linear-gradient(135deg,#191c1d,#0b0d0e);border-color:#303536;border-radius:10px;box-shadow:0 8px 24px #0002}
 #atp-preview .atp-full-status{color:var(--atp-brand-amber)}
 #atp-preview .atp-full-copy p{color:var(--atp-muted)}
@@ -650,8 +653,8 @@ body{background:#0b0c0d}
  #atp-preview .atp-nav{width:100%;gap:26px}
  #atp-preview .atp-nav :is(button,a){min-height:40px;flex:none;padding:9px 0;font-size:13px}
  #atp-preview .atp-wordmark{font-size:11px;letter-spacing:3px}
- #atp-preview .atp-detail-tabs{gap:20px}
- #atp-preview .atp-detail-tabs button{flex:none;min-width:0;padding:10px 0}
+ #atp-preview .atp-detail-tabs{column-gap:clamp(12px,4vw,20px);row-gap:0}
+ #atp-preview .atp-detail-tabs button{flex:none;min-width:0;min-height:44px;padding:10px 0}
  #atp-preview .atp-detail-tabs button:last-child{flex:0 1 auto}
  #atp-preview .atp-file-link{min-height:44px}
  #atp-preview .atp-full-brand{display:none}
@@ -970,11 +973,12 @@ Put G++ up against your favorite buss compressor and judge it by what you hear. 
     <aside class="atp-specs" aria-label="Plugin specifications"><h3>At a glance</h3><dl><div><dt>Type</dt><dd></dd></div><div><dt>Format</dt><dd></dd></div><div><dt>Platform</dt><dd></dd></div><div><dt>Binary license</dt><dd></dd></div><div><dt>Version</dt><dd data-release-version></dd></div></dl></aside>
     </div>
     <div class="atp-detail-content">
-   <div class="atp-detail-tabs" role="tablist" aria-label="Plugin information"><button type="button" role="tab" id="atp-tab-overview" aria-controls="atp-panel-overview" aria-selected="true" data-tab="overview">Overview</button><button type="button" role="tab" id="atp-tab-controls" aria-controls="atp-panel-controls" aria-selected="false" data-tab="controls">Controls</button><button type="button" role="tab" id="atp-tab-install" aria-controls="atp-panel-install" aria-selected="false" data-tab="install">Installation</button><button type="button" role="tab" id="atp-tab-license" aria-controls="atp-panel-license" aria-selected="false" data-tab="license">License</button></div>
+   <div class="atp-detail-tabs" role="tablist" aria-label="Plugin information"><button type="button" role="tab" id="atp-tab-overview" aria-controls="atp-panel-overview" aria-selected="true" data-tab="overview">Overview</button><button type="button" role="tab" id="atp-tab-controls" aria-controls="atp-panel-controls" aria-selected="false" tabindex="-1" data-tab="controls">Controls</button><button type="button" role="tab" id="atp-tab-install" aria-controls="atp-panel-install" aria-selected="false" tabindex="-1" data-tab="install">Installation</button><button type="button" role="tab" id="atp-tab-changelog" aria-controls="atp-panel-changelog" aria-selected="false" tabindex="-1" data-tab="changelog">Changelog</button><button type="button" role="tab" id="atp-tab-license" aria-controls="atp-panel-license" aria-selected="false" tabindex="-1" data-tab="license">License</button></div>
    <div class="atp-detail-layout"><div class="atp-doc">
     <section role="tabpanel" id="atp-panel-overview" aria-labelledby="atp-tab-overview"></section>
     <section role="tabpanel" id="atp-panel-controls" aria-labelledby="atp-tab-controls" hidden></section>
     <section role="tabpanel" id="atp-panel-install" aria-labelledby="atp-tab-install" hidden></section>
+    <section role="tabpanel" id="atp-panel-changelog" aria-labelledby="atp-tab-changelog" tabindex="0" hidden></section>
     <section role="tabpanel" id="atp-panel-license" aria-labelledby="atp-tab-license" class="atp-license" hidden></section>
    </div></div>
     </div>
@@ -1986,10 +1990,22 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   });
   $('#atp-grid').replaceChildren(fragment);setView(state.view);filter(false);updateNewBadges();renderActivityFeed();
  }
+ const detailTabs=new Set(['overview','controls','install','changelog','license']);
+ const detailTab=tab=>detailTabs.has(tab)?tab:'overview';
  function showTab(tab){
-  if(!['overview','controls','install','license'].includes(tab))tab='overview';
-  $$('[data-tab]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.tab===tab)));
+  tab=detailTab(tab);
+  $$('#atp-detail [data-tab]').forEach(button=>{
+   const selected=button.dataset.tab===tab;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;
+  });
   $$('#atp-detail [role="tabpanel"]').forEach(panel=>panel.hidden=panel.id!=='atp-panel-'+tab);
+ }
+ function selectDetailTab(tab){
+  tab=detailTab(tab);
+  showTab(tab);
+  const [,slug]=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(!slug||!state.current)return;
+  const target='#/plugins/'+slug+(tab==='overview'?'':'/'+tab);
+  if(location.hash!==target)location.hash=target;
  }
  function emphasizeLicense(){
   const element=$('#atp-panel-license');
@@ -2046,7 +2062,51 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   "ATP-ULTRATAP.md": "Build rhythmic repeats and stereo echo patterns from individually shaped delay taps. Try it on vocals, guitars, percussion, and synths to create a supporting sense of space, a repeating hook, or a more elaborate moving delay texture.",
   "ATP-PHOTON-CLAMP.md": "Combine VCA-style compression with saturation character, tone shaping, and parallel blend. Useful for tightening a rhythm section, adding density to instrument groups, or shaping the balance of punch and body on a mix bus."
 };
- async function renderPlugin(plugin){
+ // Changelog dates are verified public deployment dates on America/New_York’s calendar, keyed to exact release headings.
+ const changelogDocuments=new Set(['ATP-CLEANUP.md','ATP-SMOOTH-E.md','ATP-FINISH.md','ATP-TINY-TOASTER.md','ATP-REDUX-AXX.md','ATP-808.md','ATP-DEMON-LOVE.md','ATP-DOUBLE-TROUBLE.md','ATP-DRIVECOMP.md','ATP-FETSLAP.md','ATP-G-PLUS-PLUS.md','ATP-REDUX-COMPRESSOR.md','ATP-REDUX-EQUALIZER.md','ATP-REDUX-VOX.md','ATP-TUBULAR-CL-1B.md','ATP-ULTRATAP.md','ATP-VOCAL-INTENSITY.md']);
+ const changelogDates=Object.freeze({
+  "ATP-808.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-G-PLUS-PLUS.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-VOCAL-INTENSITY.md":{"Mac AU 1.1.1":"2026-12-07"},
+  "ATP-DOUBLE-TROUBLE.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-REDUX-VOX.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-REDUX-COMPRESSOR.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-REDUX-EQUALIZER.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-ULTRATAP.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-TUBULAR-CL-1B.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-FETSLAP.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-DEMON-LOVE.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-DRIVECOMP.md":{"Mac AU 1.0.1":"2026-12-07"},
+  "ATP-CLEANUP.md":{"Finish 1.1.1 and Cleanup 1.1.2":"2026-12-06","v1.1.2 - Mac AU":"2026-12-01","v1.1.2 - Windows VST3 and Mac VST3":"2026-12-01","v1.1.1 - Windows VST3":"2026-11-29","v1.1.1 - Mac VST3 and AU":"2026-11-29","v1.1":"2026-11-29"},
+  "ATP-FINISH.md":{"Finish 1.1.1 and Cleanup 1.1.2":"2026-12-06","v1.1.1 - Windows VST3, Mac AU and VST3":"2026-12-01","v1.1 - Mac VST3 and AU":"2026-11-29","v1.1 - Windows VST3":"2026-11-29","v1.0.1 - Windows VST3":"2026-11-29"},
+  "ATP-SMOOTH-E.md":{"smooth(e) 1.2.1":"2026-12-07","smooth(e) 1.2":"2026-12-06","smooth(e) 1.1.9 · Windows VST3":"2026-12-05","smooth(e) 1.1.9 · Mac AU and VST3":"2026-12-05","v1.1.5 - Windows VST3, Mac AU and VST3":"2026-12-01","v1.1.4 - Mac AU and VST3":"2026-12-01","v1.1.3 - Windows VST3, Mac AU and VST3":"2026-12-01","v1.1.2 - Windows VST3":"2026-11-29","v1.1.1 - Windows VST3":"2026-11-29","v1.1.1 - Mac VST3 and AU":"2026-11-29","v1.1 - Windows VST3":"2026-11-29"},
+  "ATP-TINY-TOASTER.md":{"v1.0.1 - Windows VST3, Mac AU and VST3":"2026-12-01"},
+  "ATP-REDUX-AXX.md":{"v1.0.1 - Windows VST3, Mac AU and VST3":"2026-12-01"}
+ });
+ const changelogDateFormat=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'});
+ function renderChangelog(plugin,source){
+  const panel=$('#atp-panel-changelog');
+  const notes=changelogDocuments.has(plugin.doc)?sectionBody(source,'Release notes').trim():'';
+  if(!notes){
+   const empty=document.createElement('p');empty.textContent='No release notes published yet.';panel.replaceChildren(empty);return;
+  }
+  // Use the same sanitized Markdown as before, including its original formatting and link rules.
+  const content=markdown('# Release notes\n---\n'+notes);
+  for(const item of [...content.children]){
+   const standaloneHeading=/^H[2-6]$/.test(item.tagName)||(item.tagName==='P'&&item.children.length===1&&item.firstElementChild.tagName==='STRONG'&&item.textContent===item.firstElementChild.textContent);
+   if(!standaloneHeading)continue;
+   const heading=item.textContent.trim();
+   if(!/\bv?\d+\.\d+(?:\.\d+)?\b/i.test(heading))continue;
+   const day=Object.hasOwn(changelogDates[plugin.doc]||{},heading)?changelogDates[plugin.doc][heading]:null;
+   const row=document.createElement('div');row.className='atp-changelog-group';
+   const date=document.createElement(day?'time':'span');date.className='atp-changelog-date';
+   if(day){date.dateTime=day;date.textContent=changelogDateFormat.format(new Date(day+'T00:00:00Z'));}
+   else date.textContent='Release date not recorded.';
+   item.replaceWith(row);row.append(item,date);
+  }
+  panel.replaceChildren(content);
+ }
+ async function renderPlugin(plugin,tab='overview'){
   const request=++state.request;state.current=plugin;renderMaturity(plugin);
   $('#plugin-title').textContent=plugin.name;$('[data-detail-name]').textContent=plugin.name;
   document.title=plugin.name+' — alltheplugins.com';
@@ -2060,7 +2120,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   $('[data-release-version]').parentElement.hidden=true;
   if(renderDownloads(plugin,fallback?.documents?.[plugin.doc]||'',true)===false)return;
   for(const panel of $$('#atp-detail [role="tabpanel"]')){panel.replaceChildren();const loading=document.createElement('p');loading.className='atp-loading';loading.textContent='Loading plugin documentation…';panel.append(loading);}
-  showTab('overview');
+  showTab(tab);
   try{
    const {source,saved}=await documentFor(plugin);if(request!==state.request)return;
    const identity=ATPCatalog.pluginFromDocument(plugin,source);
@@ -2075,8 +2135,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
    const license=mainLicense(source);
    const overview=$('#atp-panel-overview');
    setMarkdown(overview,sectionBody(source,'Overview').trim()||pluginOverviews[plugin.doc]||[plugin.description||plugin.summary,'Explore its sound on individual tracks or in your mix.'].join(' '));
-       const releaseNotes=['ATP-CLEANUP.md','ATP-SMOOTH-E.md','ATP-FINISH.md','ATP-TINY-TOASTER.md','ATP-REDUX-AXX.md','ATP-808.md','ATP-DEMON-LOVE.md','ATP-DOUBLE-TROUBLE.md','ATP-DRIVECOMP.md','ATP-FETSLAP.md','ATP-G-PLUS-PLUS.md','ATP-REDUX-COMPRESSOR.md','ATP-REDUX-EQUALIZER.md','ATP-REDUX-VOX.md','ATP-TUBULAR-CL-1B.md','ATP-ULTRATAP.md','ATP-VOCAL-INTENSITY.md'].includes(plugin.doc)?sectionBody(source,'Release notes').trim():'';
-    if(releaseNotes){const section=document.createElement('section');section.className='atp-release-notes';setMarkdown(section,'# Release notes\n---\n'+releaseNotes);overview.append(section);}
+   renderChangelog(plugin,source);
 
    const controls=$('#atp-panel-controls');
    const guide=controlGuide(plugin,source);
@@ -2090,22 +2149,31 @@ if(__exports != exports)module.exports = exports;return module.exports}));
    if(request!==state.request)return;
    const panel=$('#atp-panel-overview');panel.replaceChildren();
    const p=document.createElement('p');p.className='atp-error';p.textContent='The documentation could not load. Please reload this page to try again.';panel.append(p);
-   for(const tab of ['controls','install','license'])$('#atp-panel-'+tab).replaceChildren(p.cloneNode(true));
+   for(const tab of ['controls','install','changelog','license'])$('#atp-panel-'+tab).replaceChildren(p.cloneNode(true));
   }
  }
  function route(){
+  const wasDetail=!$('#atp-detail').hidden, previous=wasDetail?state.current:null;
   analytics.setCatalog(state.plugins.filter(isSitePublished));
   const segments=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   const page=segments[0]==='about'?'about':segments[0]==='contribute'?'contribute':segments[0]==='plugins'?'detail':'home';
   $('#atp-home').hidden=page!=='home';$('#atp-about-page').hidden=page!=='about';$('#atp-contribute-page').hidden=page!=='contribute';$('#atp-detail').hidden=page!=='detail';
   if(page==='home'){if(releaseCount!==null)releaseCounter.reveal();updateNewBadges();}else releaseCounter.hide();
   $$('.atp-nav [data-page]').forEach(button=>{const active=button.dataset.page===(page==='detail'?'home':page);button.classList.toggle('atp-current',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
-  if(page!=='detail'){analytics.route(page);renderVerification();}
+  if(page!=='detail'){
+   if(wasDetail){++state.request;state.current=null;}
+   analytics.route(page);renderVerification();
+  }
   if(page==='detail'){
    const plugin=ATPCatalog.resolvePluginRoute(state.plugins,segments[1],isSitePublished);
    for(const element of [$('.atp-download'),$('.atp-detail-image'),$('.atp-specs'),$('.atp-detail-tabs')])element.hidden=!plugin;
-   analytics.route('detail',plugin);
-   if(plugin)renderPlugin(plugin);
+   const samePlugin=!!plugin&&previous?.doc===plugin.doc;
+   if(!samePlugin)analytics.route('detail',plugin);
+   if(plugin){
+    const selected=detailTab(segments[2]);
+    if(samePlugin&&plugin===previous)showTab(selected);else renderPlugin(plugin,selected);
+    return samePlugin;
+   }
    else{++state.request;state.current=null;renderVerification();for(const element of $$('[data-release-status],[data-download-release-status],[data-beta-notice]'))element.hidden=true;$('#atp-download-files').replaceChildren();document.title='Plugin unavailable — alltheplugins.com';$('#plugin-title').textContent='Plugin not found';$('[data-detail-category]').textContent='';$('[data-detail-name]').textContent='Plugin not found';$('.atp-detail-top p:not(.atp-eyebrow)').textContent='This page may have been renamed. Browse the current catalog for its new name.';$('#atp-panel-overview').textContent='Choose a plugin from the catalog.';showTab('overview');}
   }else document.title=page==='contribute'?'Contribute — alltheplugins.com':page==='about'?'About — alltheplugins.com':'alltheplugins.com — Free audio plugins';
  }
@@ -2231,7 +2299,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   if(event.target.closest('[data-detail-category]')&&state.current){resetFilters(state.current.category);location.hash='#/';return;}
   const page=event.target.closest('[data-page]');
   if(page){location.hash=page.dataset.page==='home'?'#/':'#/'+page.dataset.page;return;}
-  const tab=event.target.closest('[data-tab]');if(tab){showTab(tab.dataset.tab);return;}
+  const tab=event.target.closest('[data-tab]');if(tab){selectDetailTab(tab.dataset.tab);return;}
   const pageButton=event.target.closest('[data-catalog-page]');
   if(pageButton){
    state.page=Number(pageButton.dataset.catalogPage);filter(false);
@@ -2245,14 +2313,14 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   const buttons=$$('[data-tab]'),index=buttons.indexOf(event.target);if(index<0)return;
   let next=index;
   if(event.key==='ArrowRight')next=(index+1)%buttons.length;else if(event.key==='ArrowLeft')next=(index+buttons.length-1)%buttons.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=buttons.length-1;else return;
-  event.preventDefault();showTab(buttons[next].dataset.tab);buttons[next].focus();
+  event.preventDefault();selectDetailTab(buttons[next].dataset.tab);buttons[next].focus({preventScroll:true});
  });
  $('#atp-search').addEventListener('input',event=>{state.query=event.target.value;filter();});
  $('#atp-type').addEventListener('change',event=>{state.category=event.target.value;filter();});
  $('#atp-os').addEventListener('change',event=>{state.os=event.target.value;filter();});
  $('#atp-format').addEventListener('change',event=>{state.format=event.target.value;filter();});
  $('#atp-sort').addEventListener('change',event=>{state.sort=event.target.value;state.page=1;renderCatalog();savePreferences();});
- window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0,behavior:'instant'});});
+ window.addEventListener('hashchange',()=>{if(!route())window.scrollTo({top:0,behavior:'instant'});});
  async function start(){
   try{
    const snapshot=fallback||await (await fetch('catalog.json')).json();state.plugins=snapshot.plugins.filter(isSiteEligible).map(plugin=>withPublishedDownloads({...plugin,fresh:false},snapshot.documents?.[plugin.doc],true)).filter(isSitePublished);state.lastUploadAt=snapshot.lastUploadAt||null;root.dataset.catalogSource='snapshot';
