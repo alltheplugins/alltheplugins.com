@@ -781,7 +781,9 @@ body{background:#0b0c0d}
 <style id="atp-feature-carousel-style">
 /* Progressive enhancement: original feature sections remain readable without JS. */
 #atp-preview .launch-features.atp-carousel{position:relative}
-#atp-preview .atp-carousel>section[hidden]{display:none!important}
+/* Shared card contract: opt in with atp-feature-slide, reuse the label, and set data-feature-label. */
+#atp-preview .atp-feature-slide .atp-feature-eyebrow{display:block;margin:0 0 18px;color:var(--atp-brand-amber);font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.19em;text-transform:uppercase}
+#atp-preview .atp-carousel>.atp-feature-slide[hidden]{display:none!important}
 #atp-preview .atp-carousel>section:not(#atp-plate-feature){border-bottom:0;background:none}
 #atp-preview #atp-gpp-feature .atp-featured-description,#atp-preview .atp-detail-top [data-gpp-description]{white-space:pre-line}
 #atp-preview #atp-gpp-feature .atp-full-shot{width:min(100%,319px);height:auto;aspect-ratio:319/733;margin-inline:auto}
@@ -862,8 +864,9 @@ body{background:#0b0c0d}
  </form>
 </section>
  <div class="launch-features">
-<section class="atp-plate-feature" id="atp-plate-feature" aria-labelledby="atp-plate-feature-title">
+<section class="atp-feature-slide atp-plate-feature" data-feature-label="Plate" id="atp-plate-feature" aria-labelledby="atp-plate-feature-title">
   <div class="atp-plate-feature-copy">
+   <span class="atp-feature-eyebrow">FEATURED PLUGINS</span>
    <p class="atp-plate-feature-meta"><span class="atp-plate-release-id">v1.0 release&nbsp; / &nbsp;Windows VST3</span><span class="atp-plate-mac-soon">Mac AU / VST3</span></p>
    <h2 id="atp-plate-feature-title"><a href="#/plugins/plate"><span>Meet</span> Plate</a></h2>
    <p>ATP Plate gives my mixes depth without washing them out. It has the rich, smooth sound I love about plate reverb, and I use it in every session. I hope you enjoy it as much as I do.</p>
@@ -871,8 +874,8 @@ body{background:#0b0c0d}
   </div>
   <figure class="atp-plate-feature-art"><img src="https://raw.githubusercontent.com/alltheplugins/all-the-plugins/b22c6bdec6f033750294d323d93471d11fb0a37a/screenshots/ATP-Plate.png" width="360" height="510" alt="ATP Plate reverb editor" fetchpriority="high" decoding="async"></figure>
  </section>
-<section class="atp-full-releases" id="atp-vocal-pair-feature" aria-labelledby="atp-vocal-pair-title">
-<div class="atp-vocal-pair-heading"><span class="atp-full-status">FEATURED PLUGINS</span><h2 id="atp-vocal-pair-title">Intelligent vocal processing.</h2></div>
+<section class="atp-feature-slide atp-full-releases" data-feature-label="Intelligent vocal processing" id="atp-vocal-pair-feature" aria-labelledby="atp-vocal-pair-title">
+<div class="atp-vocal-pair-heading"><span class="atp-feature-eyebrow">FEATURED PLUGINS</span><h2 id="atp-vocal-pair-title">Intelligent vocal processing.</h2></div>
 <div class="atp-vocal-pair-products"><article class="atp-vocal-product" data-full-release="cleanup" aria-label="Cleanup">
 <a class="atp-vocal-art atp-vocal-detail" href="#/plugins/cleanup" aria-label="Explore Cleanup"><img src="https://raw.githubusercontent.com/alltheplugins/all-the-plugins/99a8e2f9de5d3f93709d3666b1f7efb56fe10ad0/screenshots/ATP-Cleanup.png" alt="Cleanup editor" width="524" height="442" fetchpriority="high"></a>
 <p class="atp-featured-description">Cleanup replaces four vocal plug-ins with one knob. It knows what a compressor brings forward in a vocal—the good and the bad. Put it first in your vocal chain to automatically tame rumble, plosives, sibilance and breaths before they hit the compressor. Spend less time editing and more time making music.</p>
@@ -885,10 +888,10 @@ body{background:#0b0c0d}
 <a class="atp-vocal-details-link" href="#/plugins/finish" aria-label="Learn more about Finish">Learn more</a>
 </article></div>
 </section>
-<section class="atp-full-releases" aria-labelledby="atp-smooth-title" id="atp-smooth-feature">
+<section class="atp-feature-slide atp-full-releases" data-feature-label="smooth(e)" aria-labelledby="atp-smooth-title" id="atp-smooth-feature">
  <article class="atp-full-card atp-featured-card launch-smooth" data-full-release="smooth-e">
   <div class="atp-featured-heading">
-   <span class="atp-full-status">FEATURED PLUGIN</span>
+   <span class="atp-feature-eyebrow">FEATURED PLUGINS</span>
    <h2 id="atp-smooth-title"><a class="atp-featured-details" href="#/plugins/smooth-e" aria-label="Explore ATP smooth(e)"><img class="atp-featured-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5BbGwgdGhlIFBsdWdpbnM8L3RpdGxlPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIHN0cm9rZT0iIzAwZTFlOSIgZD0iTTggMjYgMjIgOCAzNiAyNiIvPjxwYXRoIHN0cm9rZT0iI2ZmYzE0MyIgZD0iTTI5IDhINTJNNDEgOFYyNiIvPjxwYXRoIHN0cm9rZT0iI2U4MzFhNSIgZD0iTTU2IDhINjhDNzYgOCA3NiAxNyA2OCAxN0g1NlYyNiIvPjwvZz48L3N2Zz4=" alt="ATP" width="80" height="32"><span><strong>smooth</strong>(e)</span></a></h2>
    <p class="atp-featured-headline">Take the edge off.</p>
   </div>
@@ -2345,21 +2348,26 @@ if(__exports != exports)module.exports = exports;return module.exports}));
 (()=>{
  const carousel=document.querySelector('.launch-features');
  if(!carousel)return;
- const slides=[...carousel.children].filter(node=>node.tagName==='SECTION');
- if(slides.length!==3)return;
+ const slides=[...carousel.children].filter(node=>node.matches('.atp-feature-slide'));
+ if(slides.length<2)return;
  const home=document.getElementById('atp-home');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const labels=['Plate','Intelligent vocal processing','smooth(e)'];
+ const labels=slides.map(slide=>slide.dataset.featureLabel);
  let index=0,inView=false,timer=null,deadline=null,remaining=8000,paused=false;
  const controls=document.createElement('div');
  controls.className='atp-carousel-controls';
  controls.setAttribute('role','group');controls.setAttribute('aria-label','Featured plugins controls');
- controls.innerHTML='<button type="button" aria-label="Previous feature">&lt;</button>'+labels.map(label=>'<button type="button" class="atp-carousel-dot" aria-label="Show '+label+'"></button>').join('')+'<button type="button" aria-label="Next feature">&gt;</button><button type="button" class="atp-carousel-pause" aria-label="Pause rotation">&#10074;&#10074;</button>';
+ controls.innerHTML='<button type="button" aria-label="Previous feature">&lt;</button><button type="button" aria-label="Next feature">&gt;</button><button type="button" class="atp-carousel-pause" aria-label="Pause rotation">&#10074;&#10074;</button>';
+ const nextControl=controls.children[1];
+ labels.forEach(label=>{
+  const dot=document.createElement('button');dot.type='button';dot.className='atp-carousel-dot';
+  dot.setAttribute('aria-label','Show '+label);controls.insertBefore(dot,nextControl);
+ });
  const [previous,...rest]=controls.querySelectorAll('button');
  const pause=rest.pop(),next=rest.pop(),dots=rest;
  carousel.setAttribute('role','region');carousel.setAttribute('aria-roledescription','carousel');carousel.setAttribute('aria-label','Featured plugins');
  carousel.classList.add('atp-carousel');
- carousel.prepend(controls);
+ carousel.append(controls);
 slides.forEach((slide,i)=>{
   slide.setAttribute('role','group');slide.setAttribute('aria-roledescription','slide');
   slide.setAttribute('aria-label',labels[i]+', '+(i+1)+' of '+slides.length);
