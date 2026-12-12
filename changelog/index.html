@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog | All The Plugins</title>
+<meta name="description" content="Release notes for all 18 All The Plugins plug-ins.">
+<link rel="canonical" href="https://alltheplugins.com/changelog/">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0d;--surface:#181b1c;--ink:#ebedec;--muted:#b2baba;--line:#343b3a;--cyan:#00e1e9;--amber:#ffc143;--magenta:#e831a5}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(130deg,#161718,var(--bg) 26rem,#08090a);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1040px;width:calc(100% - 36px);margin:auto}
+header{min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--cyan),var(--amber),var(--magenta)) 1}
+.brand{display:flex;gap:18px;align-items:center;color:var(--ink);text-decoration:none}
+.brand img{width:81px;height:auto}
+.brand span{font-weight:600;font-size:12px;letter-spacing:.23em;border-left:1px solid #707676;padding-left:18px}
+a{color:var(--cyan);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.skip{position:absolute;top:-1000px}.skip:focus{top:0;z-index:2;background:var(--bg);padding:6px 10px}
+.hero{padding:38px 0 8px}.hero p{color:var(--muted)}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.05;margin:0 0 16px;font-weight:650}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.18;margin:0 0 13px;overflow-wrap:anywhere}
+h3{font-size:1.08rem;margin:18px 0 6px}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px 18px;margin:12px 0 30px;padding:14px 18px 14px 34px;background:var(--surface);border:1px solid var(--line)}
+.jump a{color:var(--ink)}
+article{scroll-margin-top:20px;padding:25px 0;border-top:1px solid var(--line)}
+article p,article ul{margin:4px 0 10px}article li+li{margin-top:6px}
+article ul{padding-left:1.5rem}
+article>h3:first-of-type{color:var(--amber)}
+details{margin-top:12px} summary{color:var(--muted);cursor:pointer}details[open] summary{margin-bottom:10px}
+.product-actions{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:.95rem}
+footer{margin:18px 0 40px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:420px){.brand{gap:9px}.brand span{padding-left:9px;letter-spacing:.14em}.brand img{width:60px}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body id="top"><div class="wrap">
+<a class="skip" href="#main">Skip to changelog</a>
+<header><a class="brand" href="/"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5BbGwgdGhlIFBsdWdpbnM8L3RpdGxlPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIHN0cm9rZT0iIzAwZTFlOSIgZD0iTTggMjYgMjIgOCAzNiAyNiIvPjxwYXRoIHN0cm9rZT0iI2ZmYzE0MyIgZD0iTTI5IDhINTJNNDEgOFYyNiIvPjxwYXRoIHN0cm9rZT0iI2U4MzFhNSIgZD0iTTU2IDhINjhDNzYgOCA3NiAxNyA2OCAxN0g1NlYyNiIvPjwvZz48L3N2Zz4=" alt="" width="81" height="33"><span>ALL THE PLUGINS</span></a><a href="/#atp-collection-title">Plugins</a></header>
+<main id="main"><div class="hero"><h1>Changelog</h1><p>Release notes for all 18 ATP plug-ins.</p></div>
+<nav aria-label="Jump to a plug-in"><ul class="jump">
+<li><a href="#808">ATP 808</a></li>
+<li><a href="#g-plus-plus">ATP G++</a></li>
+<li><a href="#plate">ATP Plate</a></li>
+<li><a href="#cleanup">Cleanup</a></li>
+<li><a href="#demon-love">Demon Love</a></li>
+<li><a href="#double-trouble">Double Trouble</a></li>
+<li><a href="#drivecomp">DriveComp</a></li>
+<li><a href="#fetslap">FetSlap</a></li>
+<li><a href="#finish">Finish</a></li>
+<li><a href="#redux-axx">Redux Axx</a></li>
+<li><a href="#redux-compressor">Redux Compressor</a></li>
+<li><a href="#redux-equalizer">Redux Equalizer</a></li>
+<li><a href="#redux-vox">Redux Vox</a></li>
+<li><a href="#smooth-e">smooth(e)</a></li>
+<li><a href="#tiny-toaster">Tiny Toaster</a></li>
+<li><a href="#tubular-cl-1b">Tubular CL-1B</a></li>
+<li><a href="#ultratap">UltraTap</a></li>
+<li><a href="#vocal-intensity">Vocal Intensity</a></li>
+</ul></nav>
+<article id="808" aria-labelledby="808-title">
+<h2 id="808-title">ATP 808</h2>
+<p class="product-actions"><a href="/#/plugins/808">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-808.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>Mac 1.0.1 installer update</h3>
+<ul>
+<li>You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose ‘Install for all users of this computer.’ The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="g-plus-plus" aria-labelledby="g-plus-plus-title">
+<h2 id="g-plus-plus-title">ATP G++</h2>
+<p class="product-actions"><a href="/#/plugins/g-plus-plus">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-G-PLUS-PLUS.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>Mac 1.1.0 installer update</h3>
+<ul>
+<li>You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose ‘Install for all users of this computer.’ The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="plate" aria-labelledby="plate-title">
+<h2 id="plate-title">ATP Plate</h2>
+<p class="product-actions"><a href="/#/plugins/plate">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-PLATE.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.0.1</h3>
+<ul>
+<li>Aligned the Undo, Redo, and Help buttons in the top bar.</li>
+</ul>
+<h3>Mac 1.0 installer update</h3>
+<ul>
+<li>The Mac installer now lets you install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose “Install for all users of this computer.” The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>Mac 1.0</h3>
+<ul>
+<li>ATP Plate is now available for Mac. The notarized installer lets you choose AU, VST3, or both.</li>
+</ul></details>
+</article>
+<article id="cleanup" aria-labelledby="cleanup-title">
+<h2 id="cleanup-title">Cleanup</h2>
+<p class="product-actions"><a href="/#/plugins/cleanup">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-CLEANUP.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>Mac 1.1.4 installer update</h3>
+<ul>
+<li>The Mac installer now lets you install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose “Install for all users of this computer.” The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>1.1.4</h3>
+<ul>
+<li>Added Check for Updates to the Help menu.</li>
+</ul>
+<h3>Mac 1.1.3 installer update</h3>
+<ul>
+<li>Fixed a Mac installer issue that could block installation when only one plug-in format was selected or when the documentation folder was missing.</li>
+</ul>
+<h3>Cleanup 1.1.3</h3>
+<ul>
+<li>Fixed an issue where Undo or Redo could overwrite a newer change from your DAW.</li>
+</ul>
+<h3>Finish 1.1.1 and Cleanup 1.1.2</h3>
+<ul>
+<li>Added notarized Mac installers with a choice of AU, VST3, or both. The plug-ins are unchanged.</li>
+<li>Fixed a Mac installer permissions issue that could keep AU and VST3 plug-ins from appearing in your DAW.</li>
+</ul>
+<h3>v1.1.2 - Mac AU</h3>
+<ul>
+<li>Fixed artwork seams and stray pixels around the knob.</li>
+<li>Fixed issue causing plugin UI to sometimes appear at 200% scale.</li>
+<li>Added Undo and Redo.</li>
+<li>Fixed clipping when the DAW resizes the plug-in window.</li>
+</ul>
+<h3>v1.1.2 - Windows VST3 and Mac VST3</h3>
+<ul>
+<li>Fixed artwork seams and stray pixels around the knob.</li>
+<li>Fixed issue causing plugin UI to sometimes appear at 200% scale.</li>
+<li>Added Undo and Redo.</li>
+</ul>
+<h3>v1.1.1 - Windows VST3</h3>
+<ul>
+<li>Updated ATP branding in the plug-in header and added an issue-report link.</li>
+<li><a href="https://alltheplugins.com/report/">Report an issue privately</a> without an account. You choose what to share and whether to include optional diagnostics.</li>
+<li>You can also <a href="https://github.com/alltheplugins/all-the-plugins/issues/new">open a public GitHub issue</a> with a GitHub account.</li>
+</ul>
+<h3>v1.1.1 - Mac VST3 and AU</h3>
+<ul>
+<li>Added the updated ATP header and issue-report link to the Mac VST3 and AU builds. The private, no-login reporting option above also applies on Mac.</li>
+</ul>
+<h3>v1.1</h3>
+<ul>
+<li>Added adaptive noise suppression for background noise between words and phrases, including noise that is not a breath.</li>
+<li>Smooth transitions help preserve vocal attacks, consonants and natural word endings.</li>
+<li>Noise suppression follows the existing Cleanup knob, with no additional latency.</li>
+<li>Existing automation and saved-session compatibility are preserved.</li>
+</ul></details>
+</article>
+<article id="demon-love" aria-labelledby="demon-love-title">
+<h2 id="demon-love-title">Demon Love</h2>
+<p class="product-actions"><a href="/#/plugins/demon-love">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-DEMON-LOVE.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="double-trouble" aria-labelledby="double-trouble-title">
+<h2 id="double-trouble-title">Double Trouble</h2>
+<p class="product-actions"><a href="/#/plugins/double-trouble">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-DOUBLE-TROUBLE.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="drivecomp" aria-labelledby="drivecomp-title">
+<h2 id="drivecomp-title">DriveComp</h2>
+<p class="product-actions"><a href="/#/plugins/drivecomp">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-DRIVECOMP.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="fetslap" aria-labelledby="fetslap-title">
+<h2 id="fetslap-title">FetSlap</h2>
+<p class="product-actions"><a href="/#/plugins/fetslap">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-FETSLAP.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="finish" aria-labelledby="finish-title">
+<h2 id="finish-title">Finish</h2>
+<p class="product-actions"><a href="/#/plugins/finish">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-FINISH.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>Mac 1.1.3 installer update</h3>
+<ul>
+<li>You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose ‘Install for all users of this computer.’ The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>1.1.3</h3>
+<ul>
+<li>Added Check for Updates to the Help menu.</li>
+</ul>
+<h3>Mac 1.1.2 installer update</h3>
+<ul>
+<li>Fixed a Mac installer issue that could block installation when only one plug-in format was selected or when the documentation folder was missing.</li>
+</ul>
+<h3>Finish 1.1.2</h3>
+<ul>
+<li>Fixed an issue where Undo or Redo could overwrite a newer change from your DAW.</li>
+</ul>
+<h3>Finish 1.1.1 and Cleanup 1.1.2</h3>
+<ul>
+<li>Added notarized Mac installers with a choice of AU, VST3, or both. The plug-ins are unchanged.</li>
+<li>Fixed a Mac installer permissions issue that could keep AU and VST3 plug-ins from appearing in your DAW.</li>
+</ul>
+<h3>v1.1.1 - Windows VST3, Mac AU and VST3</h3>
+<ul>
+<li>Fixed artwork seams and raised the decorative rails.</li>
+<li>Fixed issue causing plugin UI to sometimes appear at 200% scale.</li>
+<li>Added Undo and Redo.</li>
+<li><strong>Windows and Mac (VST3):</strong> Fixed an issue that could stall the DAW during pre-rendering.</li>
+<li><strong>Mac (AU):</strong> Fixed clipping when the DAW resizes the plug-in window.</li>
+</ul>
+<h3>v1.1 - Mac VST3 and AU</h3>
+<ul>
+<li>Finish v1.1 is available for Mac as VST3 and AU, with the same changes listed below.</li>
+</ul>
+<h3>v1.1 - Windows VST3</h3>
+<ul>
+<li>Deeper resonance reduction across the upper half of the Finish knob, while Auto and the lower half retain their sound.</li>
+<li>Buffered processing improves playback reliability at small buffers. The additional delay is reported to the DAW for compensation; total latency is normally 128 ms at 48 or 96 kHz.</li>
+<li>Fixed session saving during simultaneous control changes.</li>
+<li>Taller ATP support bar with Undo/Redo, and corrected numeric-entry placement.</li>
+</ul>
+<h3>v1.0.1 - Windows VST3</h3>
+<ul>
+<li>Updated ATP branding in the plug-in header and added an issue-report link.</li>
+<li><a href="https://alltheplugins.com/report/">Report an issue privately</a> without an account. You choose what to share and whether to include optional diagnostics.</li>
+</ul></details>
+</article>
+<article id="redux-axx" aria-labelledby="redux-axx-title">
+<h2 id="redux-axx-title">Redux Axx</h2>
+<p class="product-actions"><a href="/#/plugins/redux-axx">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-REDUX-AXX.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>Mac 1.0.3</h3>
+<ul>
+<li>Fixed a Mac Audio Unit crash that could occur when quitting REAPER after removing Redux Axx.</li>
+<li>The Mac installer now lets you install for just your account or for everyone on the Mac.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Added Check for Updates to the Help menu.</li>
+<li>Fixed an issue where Undo or Redo could overwrite a newer change from your DAW.</li>
+</ul>
+<h3>v1.0.1 - Windows VST3, Mac AU and VST3</h3>
+<ul>
+<li>Moved the plug-in name into the top bar and removed the old heading row.</li>
+<li>Added Undo and Redo.</li>
+<li><strong>Mac (AU):</strong> Fixed clipping when the DAW resizes the plug-in window.</li>
+</ul></details>
+</article>
+<article id="redux-compressor" aria-labelledby="redux-compressor-title">
+<h2 id="redux-compressor-title">Redux Compressor</h2>
+<p class="product-actions"><a href="/#/plugins/redux-compressor">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-REDUX-COMPRESSOR.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>Mac 1.0.1 installer update</h3>
+<ul>
+<li>You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose ‘Install for all users of this computer.’ The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="redux-equalizer" aria-labelledby="redux-equalizer-title">
+<h2 id="redux-equalizer-title">Redux Equalizer</h2>
+<p class="product-actions"><a href="/#/plugins/redux-equalizer">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-REDUX-EQUALIZER.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="redux-vox" aria-labelledby="redux-vox-title">
+<h2 id="redux-vox-title">Redux Vox</h2>
+<p class="product-actions"><a href="/#/plugins/redux-vox">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-REDUX-VOX.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>Mac 1.0.1 installer update</h3>
+<ul>
+<li>You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose ‘Install for all users of this computer.’ The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="smooth-e" aria-labelledby="smooth-e-title">
+<h2 id="smooth-e-title">smooth(e)</h2>
+<p class="product-actions"><a href="/#/plugins/smooth-e">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-SMOOTH-E.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>Mac 1.2.4 installer update</h3>
+<ul>
+<li>Fixed a Mac installer error that could occur when replacing an existing plug-in. You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose “Install for all users of this computer.” The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>1.2.4</h3>
+<ul>
+<li>Updated the ATP top bar and added Check for Updates to the Help menu.</li>
+</ul>
+<h3>Mac 1.2.3 installer update</h3>
+<ul>
+<li>Fixed a Mac installer issue that could block installation when only one plug-in format was selected or when the documentation folder was missing.</li>
+</ul>
+<h3>smooth(e) 1.2.3</h3>
+<ul>
+<li>Improved Mix automation timing for new VST3 instances. Projects that saved settings with older versions keep their previous timing.</li>
+<li>Projects saved with the new timing need smooth(e) 1.2.3 or later to restore the plug-in’s settings.</li>
+</ul>
+<h3>smooth(e) 1.2.2</h3>
+<ul>
+<li><strong>Mac (AU and VST3):</strong> Improved redraw performance when the plug-in editor is displayed at very large sizes.</li>
+</ul>
+<h3>smooth(e) 1.2.1</h3>
+<ul>
+<li>Fixed an issue where the plug-in’s Undo could overwrite a newer change from your DAW.</li>
+</ul>
+<h3>smooth(e) 1.2</h3>
+<ul>
+<li>Smoother graph animation and snappier controls, with fewer redraws to cut down on flicker.</li>
+<li>Stopped unnecessary redraws after playback stops.</li>
+<li>Fixed unintended resizing that could clip or distort the plugin window.</li>
+<li>Manually entered values now stay saved when changing focus, window size, or display scale.</li>
+<li>Fixed sidebar panels closing unexpectedly when changing settings.</li>
+<li>Added a notarized Mac installer. Choose AU, VST3, or both.</li>
+<li>Fixed a Mac installer permissions issue that could keep AU and VST3 plug-ins from appearing in your DAW.</li>
+</ul>
+<h3>smooth(e) 1.1.9 · Windows VST3</h3>
+<ul>
+<li>Smoother graph animation and more responsive controls.</li>
+<li>Improved repainting to reduce flicker and unnecessary redraws.</li>
+<li>Fixed unintended window resizing that could clip or distort the editor.</li>
+<li>Preserved numeric edits during repeated host focus, size and display-scale notifications.</li>
+<li>Fixed sidebar panels closing unexpectedly during parameter updates.</li>
+</ul>
+<p>Existing presets and automation remain compatible.</p>
+<h3>smooth(e) 1.1.9 · Mac AU and VST3</h3>
+<ul>
+<li>Reduced unnecessary redraws, including after playback stops.</li>
+<li>Fixed unintended window resizing that could clip or distort the editor.</li>
+<li>Preserved in-progress numeric edits when the DAW changes focus, editor size, or display scale.</li>
+<li>Fixed sidebar panels closing unexpectedly during parameter updates.</li>
+</ul>
+<h3>v1.1.5 - Windows VST3, Mac AU and VST3</h3>
+<ul>
+<li>Moved Undo and Redo into the top bar and removed the empty row underneath.</li>
+</ul>
+<h3>v1.1.4 - Mac AU and VST3</h3>
+<ul>
+<li><strong>Mac (AU and VST3):</strong> Fixed an issue that could stall offline exports.</li>
+</ul>
+<h3>v1.1.3 - Windows VST3, Mac AU and VST3</h3>
+<ul>
+<li><strong>new:</strong></li>
+<li><strong>Mac (AU and VST3):</strong> Plugin UI now properly renders when the DAW changes the editor scale.</li>
+<li><strong>Windows (VST3):</strong> Plugin UI now properly renders at very large window sizes.</li>
+<li><strong>Windows (VST3):</strong> The plugin now stops waiting after two seconds if background audio processing stalls during pre-rendering.</li>
+</ul>
+<h3>v1.1.2 - Windows VST3</h3>
+<ul>
+<li>Added a timeout for stalled background audio processing so the plug-in can return control to the host instead of waiting indefinitely during buffered processing.</li>
+<li>No changes to the sound, presets, or automation compatibility.</li>
+</ul>
+<h3>v1.1.1 - Windows VST3</h3>
+<ul>
+<li>Updated ATP branding in the plug-in header and added an issue-report link.</li>
+<li><a href="https://alltheplugins.com/report/">Report an issue privately</a> without an account. You choose what to share and whether to include optional diagnostics.</li>
+</ul>
+<h3>v1.1.1 - Mac VST3 and AU</h3>
+<ul>
+<li>Added the updated ATP header and issue-report link to the Mac VST3 and AU builds. The private, no-login reporting option above also applies on Mac.</li>
+</ul>
+<h3>v1.1 - Windows VST3</h3>
+<ul>
+<li>Adjust controls and quality settings during playback without stopping the transport.</li>
+<li>Improved performance and responsiveness, especially at higher quality settings and smaller audio buffers.</li>
+<li>Fixed a potential freeze when saving plug-in settings.</li>
+<li>Fixed mouse clicks reaching controls hidden behind open settings panels.</li>
+<li>Preserved the existing processing sound, presets and automation compatibility.</li>
+</ul>
+<p><strong>Latency change:</strong> This update uses host-compensated buffering. Total latency is <strong>128 ms at 48/96 kHz with standard buffers</strong>. Your DAW compensates playback timing; live monitoring includes the delay. Larger buffers can require additional latency.</p></details>
+</article>
+<article id="tiny-toaster" aria-labelledby="tiny-toaster-title">
+<h2 id="tiny-toaster-title">Tiny Toaster</h2>
+<p class="product-actions"><a href="/#/plugins/tiny-toaster">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-TINY-TOASTER.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>Mac 1.0.3 installer update</h3>
+<ul>
+<li>You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose ‘Install for all users of this computer.’ The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>Mac 1.0.3</h3>
+<ul>
+<li>Fixed a crash that could occur when quitting REAPER after checking for updates in the Mac Audio Unit.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Added Check for Updates to the Help menu.</li>
+<li>Fixed an issue where Undo or Redo could overwrite a newer change from your DAW.</li>
+</ul>
+<h3>v1.0.1 - Windows VST3, Mac AU and VST3</h3>
+<ul>
+<li>Moved the plug-in name into the top bar and removed the old heading row.</li>
+<li>Added Undo and Redo.</li>
+<li><strong>Mac (AU):</strong> Fixed clipping when the DAW resizes the plug-in window.</li>
+</ul></details>
+</article>
+<article id="tubular-cl-1b" aria-labelledby="tubular-cl-1b-title">
+<h2 id="tubular-cl-1b-title">Tubular CL-1B</h2>
+<p class="product-actions"><a href="/#/plugins/tubular-cl-1b">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-TUBULAR-CL-1B.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.1</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac 1.1.0 installer update</h3>
+<ul>
+<li>Fixed a Mac installer error that could occur when replacing an existing plug-in. You can now install for just your account or for everyone on the Mac. If you’re updating a copy installed for everyone, choose “Install for all users of this computer.” The plug-in itself hasn’t changed.</li>
+</ul>
+<h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+<li>Fixed an issue that could make Tubular CL‑1B drop to mono when a DAW requested a stereo sidechain.</li>
+</ul>
+<h3>Mac 1.0.2 installer update</h3>
+<ul>
+<li>Fixed a Mac installer issue that could block installation when only one plug-in format was selected or when the documentation folder was missing.</li>
+</ul>
+<h3>Mac 1.0.2</h3>
+<ul>
+<li>Fixed an issue that could mute audio in the AU version in REAPER.</li>
+<li>Added a notarized Mac installer. Choose AU, VST3, or both.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="ultratap" aria-labelledby="ultratap-title">
+<h2 id="ultratap-title">UltraTap</h2>
+<p class="product-actions"><a href="/#/plugins/ultratap">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-ULTRATAP.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.1.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.0.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.0.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+<article id="vocal-intensity" aria-labelledby="vocal-intensity-title">
+<h2 id="vocal-intensity-title">Vocal Intensity</h2>
+<p class="product-actions"><a href="/#/plugins/vocal-intensity">Plug-in page</a><a href="https://github.com/ALLTHEPLUGINS/all-the-plugins/blob/49d28a8c265ae9e0f4b8f6194a698c1be65d690d/ATP-VOCAL-INTENSITY.md#release-notes">Source release notes</a></p>
+<h3>2.0.0</h3>
+<ul>
+<li>Updated to version 2.0.0. This release carries forward the current features and fixes.</li>
+</ul>
+<details><summary>Earlier versions</summary><h3>1.2.0</h3>
+<ul>
+<li>Added the standard ATP top bar with Undo, Redo, and Check for Updates.</li>
+</ul>
+<h3>1.1.2</h3>
+<ul>
+<li>Fixed an issue where the control lock could turn itself back on when you reopened the plug-in window.</li>
+</ul>
+<h3>Mac AU 1.1.1</h3>
+<ul>
+<li>Fixed a display issue when a DAW changed the size of the Audio Unit plug-in window.</li>
+</ul></details>
+</article>
+</main><footer><a href="#top">Back to top</a></footer></div></body></html>
