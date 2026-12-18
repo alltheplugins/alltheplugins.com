@@ -2,7 +2,7 @@
 ---
 An 88-key concert grand with adjustable touch, voicing, and room sound. Play it in your DAW or open the standalone player and start playing.
 
-**Release version:** v0.1.8
+**Release version:** v1.0
 
 ![ATP Grand with the Dark piano selected](screenshots/ATP-Grand.png)
 
@@ -14,8 +14,8 @@ Choose Dark for the sampled concert grand or Rich for the modeled piano. Start w
 ---
 | Platform | Format | Download |
 | --- | --- | --- |
-| macOS | VST3 + AU + Standalone | [Mac Installer · VST3, AU & Standalone](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/grand-v0.1.8/ATP-Grand-0.1.8-macOS.pkg) |
-| Windows x64 | VST3 + Standalone | [Windows ZIP · VST3 & Standalone](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/grand-v0.1.8/ATP-Grand-0.1.8-Windows-x64.zip) |
+| macOS | VST3 + AU + Standalone | [Mac Installer · VST3, AU & Standalone](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/grand-v1.0/ATP-Grand-1.0.0-macOS.pkg) |
+| Windows x64 | VST3 + Standalone | [Windows ZIP · VST3 & Standalone](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/grand-v1.0/ATP-Grand-1.0.0-Windows-x64.zip) |
 
 # Installation
 ---
@@ -65,9 +65,11 @@ Run `ATP Grand.exe` from the extracted folder.
 
 # Release notes
 ---
-**v0.1.8**
+**v1.0**
 
-ATP Grand is now available for Mac (VST3, AU instrument, and standalone player) and Windows (VST3 and standalone player).
+Play an 88-key concert grand in your DAW or on its own. Audition one of 12 presets, then adjust touch and voicing to suit how you play. Blend in key and pedal sounds with Action, add concert hall reflections with Room, and set the stereo image with Width.
+
+On Mac, run the installer to choose VST3, AU, or the standalone player. On Windows, extract the ZIP and copy the VST3 bundle into your VST3 folder, or open ATP Grand.exe to play without a DAW.
 
 # License
 ---

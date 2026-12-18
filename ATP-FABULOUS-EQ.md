@@ -15,6 +15,11 @@ Shape individual tracks or a complete mix with broad tonal adjustments, precise 
 | Platform | Format | Download |
 | --- | --- | --- |
 | macOS | VST3 + AU | [Mac Installer · VST3 & AU](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-macOS.pkg) |
+| Windows | VST3 | [Windows VST3](https://github.com/alltheplugins/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-Windows-x64.zip) |
+
+# Installation
+---
+On Windows, extract the ZIP, copy the VST3 bundle into C:\Program Files\Common Files\VST3, then reopen or rescan your DAW.
 
 # Release notes
 ---
@@ -25,6 +30,8 @@ Shape individual tracks or a complete mix with up to 24 bands, each with its own
 With EQ Match, capture the input and reference spectra, choose the amount and band count, then preview the match before deciding whether to keep it. Use the preset selector to get started, A/B to compare settings, and Undo to step back.
 
 Run the Mac installer, choose VST3 or AU, then reopen your DAW.
+
+On Windows, extract the ZIP, copy the VST3 bundle into C:\Program Files\Common Files\VST3, then reopen or rescan your DAW.
 
 # License
 ---
