@@ -8,7 +8,11 @@ An 88-key concert grand with adjustable touch, voicing, and room sound. Play it 
 
 # Overview
 ---
-Choose Dark for the sampled concert grand or Rich for the modeled piano. Start with one of 12 presets, then shape the touch, voicing, tuning, action, tone, room and stereo width.
+ATP Grand is an 88-key concert grand with responsive touch, adjustable voicing, and concert hall ambience. Play it on a MIDI instrument track in your DAW, or open the standalone player and play straight from your keyboard.
+
+Start with one of the 12 presets. Use **Touch** to match how hard you play and **Voicing** to soften or brighten the sound of each strike. Add some **Action** if you want to hear the keys and pedals, then bring up **Room** for hall reflections or leave it at zero for a dry piano.
+
+Use **Width** to fit the piano around the rest of your mix. Pull it in for a tighter part, leave it at 100% for the original stereo image, or push it wider when the piano is out front.
 
 # Downloads
 ---

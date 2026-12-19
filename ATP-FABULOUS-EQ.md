@@ -8,18 +8,42 @@ A 24-band parametric and dynamic EQ with per-band routing and EQ Match preview a
 
 # Overview
 ---
-Shape individual tracks or a complete mix with broad tonal adjustments, precise cuts and level-dependent bands.
+ATP Fabulous EQ is a 24-band parametric and dynamic EQ for shaping individual tracks or a whole mix. Double-click the graph to add a band, then drag it to the frequency and gain you want. Use per-band routing to choose where each correction applies.
+
+Use a static cut when a track needs less of a frequency all the time. If the problem only jumps out on certain notes or words, turn on **Dynamic** for that band and let the adjustment follow the signal instead.
+
+Use **EQ Match** when you have a reference tone in mind. Capture the input and reference spectra, set the amount and band count, then preview the result before applying it. Start from a preset if you want a starting point, and use **A/B** to compare two settings or **Undo** to step back.
 
 # Downloads
 ---
 | Platform | Format | Download |
 | --- | --- | --- |
 | macOS | VST3 + AU | [Mac Installer · VST3 & AU](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-macOS.pkg) |
-| Windows | VST3 | [Windows VST3](https://github.com/alltheplugins/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-Windows-x64.zip) |
+| Windows x64 | VST3 | [Windows VST3](https://github.com/alltheplugins/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-Windows-x64.zip) |
 
 # Installation
 ---
-On Windows, extract the ZIP, copy the VST3 bundle into C:\Program Files\Common Files\VST3, then reopen or rescan your DAW.
+**Mac**
+
+Close your DAW and open the Mac installer. Choose VST3, AU, or both, then reopen your DAW and add ATP Fabulous EQ as an audio effect.
+
+**Windows x64**
+
+Close your DAW and extract the ZIP. Copy the whole `ATP Fabulous EQ.vst3` folder to `C:\Program Files\Common Files\VST3`. Reopen your DAW, rescan VST3 effects if needed, and add ATP Fabulous EQ as an audio effect. The ZIP is not an executable installer and does not include a native Windows Arm64 build.
+
+# Controls
+---
+| Control | Behavior |
+| --- | --- |
+| EQ graph | Double-click to create a band. Drag it left or right for frequency and up or down for gain. |
+| Band routing | Choose the channel routing for the selected band. |
+| Dynamic | Make the selected band respond to the signal instead of applying a fixed adjustment. |
+| EQ Match | Capture input and reference spectra, choose the amount and band count, and preview before applying the match. |
+| Presets | Pick a starting point from the top bar. |
+| A/B | Switch between two sets of settings. Use Copy A to B (or Copy B to A) to carry settings across before comparing. |
+| Analyzer | Choose what the analyzer shows. Pre + Post displays the input and processed signal. |
+| Undo / Redo | Step backward or forward through edits. |
+| Help | Open the plug-in’s built-in guidance. |
 
 # Release notes
 ---
