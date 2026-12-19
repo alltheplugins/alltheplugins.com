@@ -873,6 +873,36 @@ body{background:#0b0c0d}
 #atp-preview #atp-grand-feature .atp-featured-visual a{display:block}
 #atp-preview #atp-grand-feature .atp-featured-visual a:focus-visible{outline:2px solid var(--atp-accent);outline-offset:4px}
 </style>
+<style id="atp-holiday-hero-style">
+#atp-preview .atp-holiday-hero{position:relative;display:block;background:#10161e;color:#f6f7fa;isolation:isolate}
+#atp-preview .atp-holiday-desktop{display:block;width:100%;height:auto}
+#atp-preview .atp-holiday-copy,#atp-preview .atp-holiday-hero a span{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#atp-preview .atp-holiday-hero a{position:absolute;border-radius:5px;display:block}
+#atp-preview .atp-holiday-hero a:focus-visible{outline:3px solid #29e1ed;outline-offset:4px}
+#atp-preview .atp-holiday-hero a:hover{box-shadow:0 0 0 1px #81e6eaaa,inset 0 0 0 1px #81e6ea55;background:#27e7ed06}
+#atp-preview .atp-holiday-cta{left:4.09%;top:62.12%;width:18.95%;height:5.7%}
+#atp-preview .atp-holiday-card{top:32.7%;width:30.9%;height:46.45%}
+#atp-preview .atp-holiday-fabulous{left:32.75%}
+#atp-preview .atp-holiday-smooth{left:64.82%}
+#atp-preview .atp-holiday-card img{display:none}
+@media(max-width:760px){
+ #atp-preview .atp-holiday-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:24px 14px 18px;background:radial-gradient(ellipse at 85% 0,#23313b,#10161e 65%);border:1px solid #2c3741}
+ #atp-preview .atp-holiday-desktop{display:none}
+ #atp-preview .atp-holiday-copy,#atp-preview .atp-holiday-hero a span{position:static;width:auto;height:auto;clip-path:none;white-space:normal;overflow:visible}
+ #atp-preview .atp-holiday-copy{grid-column:1/-1;padding:0 4px}
+ #atp-preview .atp-holiday-mark{display:block;width:90px;height:auto;margin:0 0 13px}
+ #atp-preview .atp-holiday-copy h2{max-width:20ch;margin:0;font:900 clamp(22px,5.8vw,37px)/1.07 Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+ #atp-preview .atp-holiday-copy strong{display:block;margin:6px 0 0;font-size:1.44em;color:#19dbe6}
+ #atp-preview .atp-holiday-copy strong span{color:#ffc24e}
+ #atp-preview .atp-holiday-copy p{font:clamp(22px,5vw,28px)/1.18 Georgia,serif;margin:8px 0 0}
+ #atp-preview .atp-holiday-hero a{position:static;width:auto;height:auto;text-decoration:none}
+ #atp-preview .atp-holiday-cta{grid-column:1/-1;justify-self:start;min-height:44px;padding:12px;border:1px solid #66717e;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.12em}
+ #atp-preview .atp-holiday-hero b{color:#ffc24e;margin-left:.35em}
+ #atp-preview .atp-holiday-card{min-width:0;overflow:hidden;background:#131b24;border:1px solid #36434f}
+ #atp-preview .atp-holiday-card img{display:block;width:100%;height:auto}
+ #atp-preview .atp-holiday-hero .atp-holiday-card span{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:6px 8px;font-size:clamp(10px,2.9vw,14px);font-weight:700}
+}
+</style>
 </head><body>
 <div id="atp-preview" data-catalog-view="grid" aria-label="alltheplugins.com">
  <div class="atp-wrap">
@@ -896,7 +926,23 @@ body{background:#0b0c0d}
   <p id="atp-updates-note" class="atp-updates-note">Privacy guaranteed. Unsubscribe anytime.</p>
  </form>
 </section>
- <div class="launch-features">
+<section id="atp-holiday-hero" class="atp-holiday-hero" aria-labelledby="atp-holiday-title">
+  <img class="atp-holiday-desktop" src="/atp-holiday-hero-2026.webp" alt="" width="1774" height="887" fetchpriority="high">
+  <div class="atp-holiday-copy">
+    <img class="atp-holiday-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MCAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj48dGl0bGUgaWQ9InRpdGxlIj5BbGwgdGhlIFBsdWdpbnM8L3RpdGxlPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMy4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIHN0cm9rZT0iIzAwZTFlOSIgZD0iTTggMjYgMjIgOCAzNiAyNiIvPjxwYXRoIHN0cm9rZT0iI2ZmYzE0MyIgZD0iTTI5IDhINTJNNDEgOFYyNiIvPjxwYXRoIHN0cm9rZT0iI2U4MzFhNSIgZD0iTTU2IDhINjhDNzYgOCA3NiAxNyA2OCAxN0g1NlYyNiIvPjwvZz48L3N2Zz4=" width="103" height="42" alt="All the Plugins">
+    <h2 id="atp-holiday-title">Two powerhouse plugins. <strong>100% <span>free.</span></strong></h2>
+    <p>Happy holidays!</p>
+  </div>
+  <a class="atp-holiday-cta" href="#atp-collection-title" aria-label="Explore the plugins"><span>Explore the plugins <b aria-hidden="true">→</b></span></a>
+  <a class="atp-holiday-card atp-holiday-fabulous" href="#/plugins/fabulous-eq" aria-label="Explore ATP Fabulous EQ">
+    <img src="/atp-holiday-fabulous-2026.webp" alt="" width="548" height="416" loading="lazy"><span>Fabulous EQ <b aria-hidden="true">→</b></span>
+  </a>
+  <a class="atp-holiday-card atp-holiday-smooth" href="#/plugins/smooth-e" aria-label="Explore smooth(e)">
+    <img src="/atp-holiday-smooth-2026.webp" alt="" width="548" height="416" loading="lazy"><span>smooth(e) <b aria-hidden="true">→</b></span>
+  </a>
+</section>
+ <!-- Temporary holiday takeover: remove the hero section and the hidden attribute below to restore the carousel. -->
+ <div class="launch-features" hidden>
 <section class="atp-feature-slide atp-full-releases" data-feature-label="ATP Grand" aria-labelledby="atp-grand-title" id="atp-grand-feature">
  <article class="atp-full-card atp-featured-card launch-smooth">
   <div class="atp-featured-heading">
@@ -2473,10 +2519,20 @@ if(__exports != exports)module.exports = exports;return module.exports}));
  start();
 })();
 </script>
+<script>
+document.querySelector('#atp-holiday-hero .atp-holiday-cta').addEventListener('click',event=>{
+ if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const catalog=document.getElementById('atp-collection-title');
+ if(!catalog)return;
+ event.preventDefault();
+ catalog.focus({preventScroll:true});
+ catalog.scrollIntoView({block:'start'});
+});
+</script>
 <script id="atp-feature-carousel-script">
 (()=>{
  const carousel=document.querySelector('.launch-features');
- if(!carousel)return;
+ if(!carousel||carousel.hidden)return;
  const slides=[...carousel.children].filter(node=>node.matches('.atp-feature-slide'));
  if(slides.length<2)return;
  const home=document.getElementById('atp-home');
