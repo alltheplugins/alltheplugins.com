@@ -2280,10 +2280,14 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   }
   panel.replaceChildren(content);
  }
+ function setDetailName(plugin){
+  const name=isFabulous(plugin)?'Fabulous EQ':plugin.name;
+  $('#plugin-title').textContent=name;$('[data-detail-name]').textContent=name;
+  document.title=name+' — alltheplugins.com';
+ }
  async function renderPlugin(plugin,tab='overview'){
   const request=++state.request;state.current=plugin;renderMaturity(plugin);
-  $('#plugin-title').textContent=plugin.name;$('[data-detail-name]').textContent=plugin.name;
-  document.title=plugin.name+' — alltheplugins.com';
+  setDetailName(plugin);
   $('[data-detail-category]').textContent=plugin.category;
   $('.atp-detail-top p:not(.atp-eyebrow)').toggleAttribute('data-gpp-description',plugin.doc==='ATP-G-PLUS-PLUS.md');
   $('.atp-detail-top p:not(.atp-eyebrow)').textContent=vocalPairPresentation[plugin.doc]||(plugin.doc==='ATP-G-PLUS-PLUS.md'&&plugin.description)||((isGrand(plugin)||isFabulous(plugin))&&plugin.description)||plugin.summary||plugin.description||'Documentation and downloads for '+plugin.name+'.';
@@ -2300,8 +2304,8 @@ if(__exports != exports)module.exports = exports;return module.exports}));
    const {source,saved}=await documentFor(plugin);if(request!==state.request)return;
    const identity=ATPCatalog.pluginFromDocument(plugin,source);
    plugin.name=publicPluginName(identity);plugin.version=identity.version;
-   $('#plugin-title').textContent=plugin.name;$('[data-detail-name]').textContent=plugin.name;
-   document.title=plugin.name+' — alltheplugins.com';$('.atp-detail-image img').alt=isFabulous(plugin)?"ATP Fabulous EQ editor and spectrum display":plugin.name+' editor';
+   setDetailName(plugin);
+   $('.atp-detail-image img').alt=isFabulous(plugin)?"ATP Fabulous EQ editor and spectrum display":plugin.name+' editor';
    plugin.releaseVersion=ATPCatalog.releaseVersion(source,plugin.releaseVersion||'v0.1');
    renderMaturity(plugin);
    $('[data-release-version]').textContent=plugin.releaseVersion;
