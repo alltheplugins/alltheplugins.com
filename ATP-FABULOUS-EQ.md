@@ -2,7 +2,7 @@
 ---
 A 24-band parametric and dynamic EQ with per-band routing and EQ Match preview against a captured reference spectrum.
 
-**Release version:** v1.0
+**Release version:** v1.1
 
 ![ATP Fabulous EQ editor and spectrum display](screenshots/ATP-Fabulous-EQ.png)
 
@@ -18,8 +18,8 @@ Use **EQ Match** when you have a reference tone in mind. Capture the input and r
 ---
 | Platform | Format | Download |
 | --- | --- | --- |
-| macOS | VST3 + AU | [Mac Installer · VST3 & AU](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-macOS.pkg) |
-| Windows x64 | VST3 | [Windows VST3](https://github.com/alltheplugins/all-the-plugins/releases/download/fabulous-eq-v1.0/ATP-Fabulous-EQ-1.0.0-Windows-x64.zip) |
+| macOS | VST3 + AU | [Mac Installer · VST3 & AU](https://github.com/ALLTHEPLUGINS/all-the-plugins/releases/download/fabulous-eq-v1.1/ATP-Fabulous-EQ-1.1.0-macOS.pkg) |
+| Windows x64 | VST3 | [Windows VST3](https://github.com/alltheplugins/all-the-plugins/releases/download/fabulous-eq-v1.1/ATP-Fabulous-EQ-1.1.0-Windows-x64.zip) |
 
 # Installation
 ---
@@ -47,6 +47,18 @@ Close your DAW and extract the ZIP. Copy the whole `ATP Fabulous EQ.vst3` folder
 
 # Release notes
 ---
+**v1.1**
+
+An update focused on a smoother, more reliable editing experience.
+
+- Fixed dynamic range handles appearing when dynamics are disabled or the range is zero. Range settings are preserved when dynamics are re-enabled or an edit is undone.
+- Improved selection of small dynamic ranges and refined the threshold and Auto control layout.
+- Fixed overlapping controls and readouts near the bottom of the editor.
+- Improved knob and slider dragging for more consistent adjustments.
+- Fixed Analyzer menu interaction, filter shape icons, and menu placement.
+
+Available as VST3 for Windows and VST3 and AU for macOS.
+
 **v1.0**
 
 Shape individual tracks or a complete mix with up to 24 bands, each with its own routing. Double-click the graph to add a band, then drag to adjust its frequency and gain. Turn on Dynamic when a cut or boost should follow the signal instead of staying fixed.
