@@ -11,3 +11,16 @@
 !/assets/launch.css
 !/assets/bite-club-soap.png
 !/assets/smooth-e.png
+# Generated SEO landing pages and reproducible build/verification entry points.
+!/robots.txt
+!/sitemap.xml
+!/plugins/
+!/plugins/*/
+!/plugins/*/index.html
+!/assets/seo-app.js
+!/assets/seo-catalog-data.js
+!/assets/seo-images/
+!/assets/seo-images/*.png
+!/scripts/
+!/scripts/build-seo-pages.cjs
+!/scripts/check-seo-pages.cjs
