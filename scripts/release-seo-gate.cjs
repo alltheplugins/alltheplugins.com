@@ -17,12 +17,41 @@ const metadata=JSON.parse(source.match(/const seoMetadata=Object\.freeze\((\{[^\
 const slugs=Object.keys(metadata);
 assert(slugs.every(s=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)));
 assert(slugs.every(s=>metadata[s].length===2&&metadata[s].every(x=>typeof x==='string'&&x.trim())));
-const catalog=fs.readFileSync(path.resolve(args[at+1]),'utf8');
-const section=catalog.replace(/\r/g,'').split(/^# Downloads\s*$/m)[1]?.split(/^# /m)[0];
-assert(section,'Release index must have a Downloads section');
-const entries=[...section.matchAll(/^\|\s*\[[^\]]+\]\(ATP-([A-Z0-9-]+)\.md\)\s*\|/gm)].map(m=>m[1].toLowerCase());
-assert(entries.length,'No public release rows found');
-assert.equal(entries.length,new Set(entries).size,'Duplicate release index rows');
+const catalogPath=path.resolve(args[at+1]);
+const catalogBytes=fs.readFileSync(catalogPath);
+const catalog=catalogBytes.toString('utf8');
+const lockPath=path.join(root,'release-catalog.lock.json');
+const repo='alltheplugins/all-the-plugins';
+if(prepare){
+ const cwd=path.dirname(catalogPath);
+ assert.equal(path.basename(catalogPath),'README.md','Prepare must use the exact release repository README.md');
+ const git=(...a)=>execFileSync('git',a,{cwd});
+ const remote=git('remote','get-url','origin').toString().trim();
+ assert(/^(https:\/\/github\.com\/|git@github\.com:)alltheplugins\/all-the-plugins(?:\.git)?$/i.test(remote),'Prepare must use the ATP release repository');
+ const commit=git('rev-parse','HEAD').toString().trim();
+ assert(/^[a-f0-9]{40}$/.test(commit));
+ assert(catalogBytes.equals(git('show',commit+':README.md')),'The README must match the committed release candidate exactly (including line endings). Commit it before preparing the website.');
+ fs.writeFileSync(lockPath,JSON.stringify({repository:repo,commit,readme_sha256:hash(catalogBytes)},null,2)+'\n');
+}
+const lock=JSON.parse(fs.readFileSync(lockPath,'utf8'));
+assert.equal(lock.repository,repo,'Unexpected release catalog repository');
+assert(/^[a-f0-9]{40}$/.test(lock.commit),'Invalid pinned release commit');
+assert.equal(hash(catalogBytes),lock.readme_sha256,'Release README does not match the pinned exact candidate. Run seo:prepare against the committed ATP release candidate.');
+function publicEntries(text){
+ const section=text.replace(/\r/g,'').split(/^# Downloads\s*$/m)[1]?.split(/^# /m)[0];
+ assert(section,'Release index must have a Downloads section');
+ const rows=[...section.matchAll(/^\|\s*\[[^\]]+\]\(ATP-([A-Z0-9-]+)\.md\)\s*\|/gm)].map(m=>m[1].toLowerCase());
+ assert(rows.length,'No public release rows found');
+ assert.equal(rows.length,new Set(rows).size,'Duplicate release index rows');
+ return rows;
+}
+const entries=publicEntries(catalog);
+const publishedAt=args.indexOf('--published');
+if(publishedAt>=0){
+ assert(args[publishedAt+1]&&!args[publishedAt+1].startsWith('--'),'Supply --published <current public release README>');
+ const published=publicEntries(fs.readFileSync(path.resolve(args[publishedAt+1]),'utf8'));
+ assert(published.every(s=>entries.includes(s)),'The pinned candidate omits a currently public product. Update the release candidate before merging.');
+}
 const websiteOnly=fs.readdirSync(root).filter(f=>/^ATP-[A-Z0-9-]+\.md$/.test(f)).map(f=>f.slice(4,-3).toLowerCase());
 equal(slugs,new Set([...entries,...websiteOnly]),'Public release index + website-owned product docs must match metadata exactly. Add approved snapshot/metadata for new products; do not add draft-only docs.');
 const established='808 cleanup demon-love double-trouble drivecomp fetslap finish g-plus-plus plate redux-axx redux-compressor redux-equalizer redux-vox smooth-e tiny-toaster tubular-cl-1b ultratap vocal-intensity'.split(' ');
@@ -63,4 +92,4 @@ if(!prepare)assert.deepEqual(before,built,'Generated pages are stale. Run seo:pr
 run('build-seo-pages.cjs');
 assert.deepEqual(snapshot(),built,'Non-reproducible generated artifacts');
 run('check-seo-pages.cjs');
-console.log('ATP SEO RELEASE GATE PASS: '+slugs.length+' products, '+(slugs.length+2)+' sitemap URLs, '+files.length+' update manifests, '+expected.length+' reproducible generated artifacts, release README SHA256 '+hash(Buffer.from(catalog)));
+console.log('ATP SEO RELEASE GATE PASS: '+slugs.length+' products, '+(slugs.length+2)+' sitemap URLs, '+files.length+' update manifests, '+expected.length+' reproducible generated artifacts, paired release commit '+lock.commit+', README SHA256 '+hash(catalogBytes));

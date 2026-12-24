@@ -1,0 +1,34 @@
+name: ATP SEO release gate
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Fetch exact paired release and current public index
+        run: |
+          commit="$(node -e "const p=require('./release-catalog.lock.json'); if(p.repository!=='alltheplugins/all-the-plugins'||!/^[a-f0-9]{40}$/.test(p.commit))process.exit(1); console.log(p.commit)")"
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/alltheplugins/all-the-plugins/${commit}/README.md" --output "$RUNNER_TEMP/atp-release-candidate.md"
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/alltheplugins/all-the-plugins/main/README.md --output "$RUNNER_TEMP/atp-release-published.md"
+      - name: Mandatory SEO validation
+        run: npm run seo:release -- --catalog "$RUNNER_TEMP/atp-release-candidate.md" --published "$RUNNER_TEMP/atp-release-published.md"
+      - name: Require checked-in generated output
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=all)"
