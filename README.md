@@ -28,7 +28,7 @@ The generator uses the frozen approved catalog snapshot already embedded in
 shared assets, robots and sitemap together with the root changes. The release
 gate checks exact catalog coverage, existing update manifests, reproducibility,
 and existing browser/analytics contracts; it fails if generated files are
-stale. Verify live downloads and submit the sitemap after deployment. Actual
+stale. Preparing also locks the exact committed release repository README and commit in release-catalog.lock.json. The website PR check fetches that exact SHA and also verifies that no currently published catalog entries are omitted. Verify live downloads and submit the sitemap after deployment. Actual
 search indexing remains a separate observation.
 
 GA4 continues to emit its historical synthetic hash `page_location` and

@@ -29,3 +29,7 @@
 !/package.json
 !/package-lock.json
 !/scripts/release-seo-gate.cjs
+!/release-catalog.lock.json
+!/.github/
+!/.github/workflows/
+!/.github/workflows/seo-release.yml
