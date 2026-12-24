@@ -24,3 +24,8 @@
 !/scripts/
 !/scripts/build-seo-pages.cjs
 !/scripts/check-seo-pages.cjs
+
+!/AGENTS.md
+!/package.json
+!/package-lock.json
+!/scripts/release-seo-gate.cjs

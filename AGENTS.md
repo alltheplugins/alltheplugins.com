@@ -1,0 +1,11 @@
+# ATP website release instructions
+
+The release owner must run the SEO release gate for **every public plugin launch or update** before considering the release complete. This supplements the existing functional ATP QA, signing/notarization, approved copy, download and release checks. Do not publish a new plugin solely by adding a card or a GitHub download.
+
+1. Review the matching release-repository README on the exact candidate branch. Its public Downloads table plus the website's published ATP product documents must match the approved metadata map and frozen release snapshot in index.html. Do not add private/draft products.
+2. For new products, add approved unique search title and meta description, docs, editor screenshot, and approved platform artifacts in the site snapshot. Preserve legacy slug and tab routes. Keep existing analytics event names, parameters and consent unchanged. For updates revise the release snapshot and existing download bindings; retain Check for Updates manifests and update those only for intentional supported package releases.
+3. Install pinned dependencies with npm ci and npx playwright install chromium. Run npm run seo:prepare -- --catalog PATH_TO_EXACT_RELEASE_REPO_README. Review/commit all generated changes. Retired product removal must be separately approved and preserve existing published URLs; do not remove old routes or feed endpoints casually.
+4. From the candidate checkout, run npm run seo:release -- --catalog PATH_TO_EXACT_RELEASE_REPO_README. A missing public product, stale generated artifact, broken legacy route, invalid platform link, missing existing update manifest, or UI/analytics regression must block publication. Record exact website/release commit IDs and PASS evidence with the release.
+5. After merging the intended release and website branches, verify live clean URLs (HTTP 200, unique metadata/canonicals, sitemap/robots), legacy links, real catalog refresh, actual authorized download targets and 18 existing update-feed endpoints. Submit/refresh sitemap in Search Console and inspect new priority URLs. No launch announcement until these checks pass. Do not claim that notarization or indexing equals plugin functional QA.
+
+This is a mandatory operational release gate. GitHub branch-level enforcement is separate and must not be changed without authorization.

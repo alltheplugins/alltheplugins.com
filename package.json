@@ -1,0 +1,11 @@
+{
+  "name": "atp-website-release-validation",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "seo:prepare": "node scripts/release-seo-gate.cjs --prepare",
+    "seo:release": "node scripts/release-seo-gate.cjs"
+  },
+  "devDependencies": { "playwright": "1.66.1" }
+}

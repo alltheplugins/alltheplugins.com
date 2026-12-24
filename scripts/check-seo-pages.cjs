@@ -71,6 +71,10 @@ async function run(){
    assert(!usedTitles.has(staticDetail.title));usedTitles.add(staticDetail.title);assert(!usedDesc.has(staticDetail.description));usedDesc.add(staticDetail.description);
    const schema=JSON.parse(staticDetail.schema);assert.equal(schema.url,canonical);assert.equal(schema.offers.price,0);
    assert(staticDetail.panels[0].trim().length>25&&staticDetail.links.length>=2);
+   assert(staticDetail.links.every(([href,label])=>{const u=new URL(href);return u.protocol==='https:'&&['github.com','raw.githubusercontent.com'].includes(u.hostname)&&/^\/alltheplugins\/all-the-plugins\//i.test(u.pathname)&&label&&/download/i.test(label);}),slug+' has invalid package target or label');
+   assert(staticDetail.links.some(([,label])=>/Windows/i.test(label))&&staticDetail.links.some(([,label])=>/Mac/i.test(label)),slug+' missing platform package');
+   assert.equal(await raw.locator('[data-beta-notice]').isVisible(),false,slug+' regular release exposed beta copy');
+   assert.equal(await raw.locator('[data-release-status]').isVisible(),false,slug+' regular release exposed beta badge');
    assert.equal((await fetch(origin+'/assets/seo-images/'+slug+'.png')).status,200);
    // Existing frozen baseline comparison, if explicitly supplied.
    if(baseline){await old.goto(origin+'/baseline/#/plugins/'+slug);await ready(old);compare(staticDetail,await detail(old));}
@@ -79,6 +83,7 @@ async function run(){
    await live.waitForFunction(()=>window.ATPAnalytics!==undefined);
    const hydrated=await detail(live);compare(hydrated,staticDetail);
    assert.equal(hydrated.canonical,canonical);assert.equal(hydrated.title,staticDetail.title);
+   assert.equal(await live.locator('[data-beta-notice]').isVisible(),false,slug+' hydrated regular release exposed beta copy');
    for(const tab of tabs){
     await live.locator('#atp-detail [data-tab="'+tab+'"]').click();
     const expected=url+(tab==='overview'?'':'#'+tab);
@@ -91,7 +96,7 @@ async function run(){
     assert.equal((await detail(live)).selected,tab);
     compare(await detail(live),staticDetail);
    }
-   results.push({slug,visibleDownloads:staticDetail.links.length,rawHTML:true,cleanHydration:true,legacyTabs:5});
+   results.push({slug,visibleDownloads:staticDetail.links.length,rawHTML:true,cleanHydration:true,legacyTabs:5});console.error('SEO browser QA PASS: '+slug);
   }
   // The "All plugins" and category links work from direct landing pages, with filter state retained.
   await live.goto(origin+'/plugins/fabulous-eq/');await ready(live);
