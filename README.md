@@ -34,3 +34,9 @@ search indexing remains a separate observation.
 GA4 continues to emit its historical synthetic hash `page_location` and
 existing event names, dimensions, consent, and referrer behavior for continuity.
 Search Console measures the actual clean URLs.
+
+The existing About and Contribute views are also generated at `/about/` and
+`/contribute/`, with their original content and canonical metadata. Previous
+`/#/about` and `/#/contribute` links still resolve. The issue-report form at
+`/report/` intentionally remains `noindex` and outside the sitemap. Unknown
+paths (including `/plugins/not-found`) remain genuine 404s.

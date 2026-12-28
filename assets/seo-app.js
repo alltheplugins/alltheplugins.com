@@ -258,11 +258,14 @@ if(__exports != exports)module.exports = exports;return module.exports}));
  const hasSeoPage=slug=>Object.hasOwn(seoMetadata,slug);
  const pluginHref=slug=>hasSeoPage(slug)?'/plugins/'+slug+'/':'/#/plugins/'+slug;
  const homeSeo={title:'alltheplugins.com — Free audio plugins',description:'A freely shared collection of high-quality audio plugins for making music. Browse downloads, requirements, setup instructions, controls, and licenses at alltheplugins.com.',ogDescription:'A personal, noncommercial project: high-quality audio plugins shared as a gift to anyone making music.'};
+ const utilitySeo=Object.freeze({about:{title:'About — alltheplugins.com',description:'Independent audio plugins, built by a musician and shared with anyone who wants to create.'},contribute:{title:'Contribute — alltheplugins.com',description:'If these plugins are useful to you, you can leave an optional tip. The plugins remain free to download and use.'}});
  function readRoute(){
   const legacy=location.hash.match(/^#\/(plugins|about|contribute)(?:\/|$)/);
   if(legacy)return location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   const clean=location.pathname.match(/^\/plugins\/([a-z0-9-]+)\/?$/);
   if(clean)return ['plugins',clean[1],location.hash.slice(1)].filter(Boolean);
+  const utility=location.pathname.match(/^\/(about|contribute)\/?$/);
+  if(utility)return [utility[1]];
   return location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
  }
  function writeRoute(href){
@@ -274,14 +277,15 @@ if(__exports != exports)module.exports = exports;return module.exports}));
  }
  function setSeoMeta(plugin,page='home'){
   const entry=plugin&&seoMetadata[plugin.slug];
-  const title=entry?entry[0]+' | All the Plugins':page==='about'?'About — alltheplugins.com':page==='contribute'?'Contribute — alltheplugins.com':homeSeo.title;
-  const description=entry?entry[1]:homeSeo.description;
-  const canonical=siteOrigin+(entry?pluginHref(plugin.slug):'/');
+  const utility=Object.hasOwn(utilitySeo,page)?utilitySeo[page]:null;
+  const title=entry?entry[0]+' | All the Plugins':utility?utility.title:homeSeo.title;
+  const description=entry?entry[1]:utility?utility.description:homeSeo.description;
+  const canonical=siteOrigin+(entry?pluginHref(plugin.slug):utility?'/'+page+'/':'/');
   document.title=title;
   document.querySelector('link[rel=canonical]').href=canonical;
   document.querySelector('meta[name=description]').content=description;
   document.querySelector('meta[property="og:title"]').content=title;
-  document.querySelector('meta[property="og:description"]').content=entry?description:homeSeo.ogDescription;
+  document.querySelector('meta[property="og:description"]').content=entry||utility?description:homeSeo.ogDescription;
   document.querySelector('meta[property="og:url"]').content=canonical;
   let image=document.querySelector('meta[property="og:image"]');
   let schema=document.getElementById('atp-product-schema');
@@ -1203,7 +1207,11 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   $$('.atp-nav [data-page]').forEach(button=>{const active=button.dataset.page===(page==='detail'?'home':page);button.classList.toggle('atp-current',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
   if(page!=='detail'){
    if(wasDetail){++state.request;state.current=null;}
-   analytics.route(page);renderVerification();setSeoMeta(null,page);
+   if(Object.hasOwn(utilitySeo,page)){
+     const target='/'+page+'/'+location.search;
+     if(location.pathname+location.search+location.hash!==target)history.replaceState(null,'',target);
+    }
+    analytics.route(page);renderVerification();setSeoMeta(null,page);
   }
   if(page==='detail'){
    const plugin=ATPCatalog.resolvePluginRoute(state.plugins,segments[1],isSitePublished);
@@ -1348,7 +1356,7 @@ if(__exports != exports)module.exports = exports;return module.exports}));
   const page=event.target.closest('[data-page]');
   if(page){
    if(page.tagName==='A'&&(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return;
-   event.preventDefault();writeRoute(page.dataset.page==='home'?'/':'/#/'+page.dataset.page);return;
+   event.preventDefault();writeRoute(page.dataset.page==='home'?'/':'/'+page.dataset.page+'/');return;
   }
   const productLink=event.target.closest('a[href^="/plugins/"],a[href^="/#/plugins/"]');
   if(productLink&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){event.preventDefault();writeRoute(productLink.href);return;}
