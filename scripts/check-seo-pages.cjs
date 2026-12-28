@@ -52,9 +52,40 @@ async function run(){
   const raw=await nojs.newPage(),live=await enabled.newPage(),old=await enabled.newPage();watch(live);watch(old);
   const sitemap=await (await fetch(origin+'/sitemap.xml')).text();
   const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-  assert.deepEqual(urls.sort(),[domain+'/',domain+'/changelog/',...slugs.map(s=>domain+'/plugins/'+s+'/')].sort());
+  assert.deepEqual(urls.sort(),[domain+'/',domain+'/changelog/',domain+'/about/',domain+'/contribute/',...slugs.map(s=>domain+'/plugins/'+s+'/')].sort());
   assert.match(await (await fetch(origin+'/robots.txt')).text(),/Sitemap: https:\/\/alltheplugins\.com\/sitemap\.xml/);
   assert.equal((await fetch(origin+'/plugins/not-a-real-plugin/')).status,404);
+  assert.equal((await fetch(origin+'/plugins/not-found')).status,404);
+  assert.equal((await fetch(origin+'/main/')).status,404);
+  assert.match(await (await fetch(origin+'/report/')).text(),/<meta name="robots" content="noindex, nofollow">/);
+  for(const name of ['about','contribute']){
+   const location=origin+'/'+name+'/', canonical=domain+'/'+name+'/';
+   const pageSelector='#atp-'+name+'-page';
+   assert.equal((await raw.goto(location)).status(),200);
+   assert(await raw.locator(pageSelector).isVisible());
+   assert.equal(await raw.locator('#atp-home').isVisible(),false);
+   const staticContent=await raw.locator(pageSelector).innerText();
+   assert.equal(await raw.locator('link[rel=canonical]').getAttribute('href'),canonical);
+   assert.equal(await raw.locator('meta[name=robots]').count(),0);
+   assert.equal(await raw.locator('.atp-nav [data-page='+name+']').getAttribute('aria-current'),'page');
+   assert.equal(await raw.locator('.atp-nav [data-page=home]').getAttribute('href'),'/');
+   assert.equal(await raw.locator(pageSelector+' .atp-text-action').getAttribute('href'),'/');
+   const title=await raw.title(),description=await raw.locator('meta[name=description]').getAttribute('content');
+   assert(description&&description.length>25);
+   assert.equal((await live.goto(location)).status(),200);
+   await live.waitForFunction(()=>document.getElementById('atp-preview').dataset.catalogSource==='snapshot');
+   assert.equal(await live.locator(pageSelector).innerText(),staticContent);
+   assert.equal(await live.title(),title);
+   assert.equal(await live.locator('link[rel=canonical]').getAttribute('href'),canonical);
+   assert.equal(await live.locator('meta[name=description]').getAttribute('content'),description);
+   await live.goto(origin+'/?utm_source=atp_test#/'+name);
+   await live.waitForURL(location+'?utm_source=atp_test');
+   assert.equal(await live.locator(pageSelector).innerText(),staticContent);
+   await live.locator('.atp-nav [data-page=home]').click();assert.equal(live.url(),origin+'/');
+   await live.locator('.atp-nav [data-page='+name+']').click();assert.equal(live.url(),location);
+   assert.equal(await live.locator(pageSelector).innerText(),staticContent);
+  }
+
   await live.goto(origin+'/');
   await live.waitForFunction(()=>document.querySelectorAll('#atp-grid a.atp-plugin').length>0);
   const allLinks=await live.locator('#atp-grid a.atp-plugin').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
@@ -115,6 +146,11 @@ async function run(){
    await mp.goto(origin+'/plugins/'+slug+'/');await ready(mp);
    const sizes=await mp.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,heading:document.querySelector('#plugin-title').getBoundingClientRect().width,downloads:document.querySelector('#atp-download-files').getBoundingClientRect().width}));
    assert(sizes.scroll<=sizes.width+2&&sizes.heading<=sizes.width&&sizes.downloads<=sizes.width,slug+' mobile overflow '+JSON.stringify(sizes));
+  }
+  for(const name of ['about','contribute']){
+   await mp.goto(origin+'/'+name+'/');
+   await mp.waitForFunction(name=>!document.getElementById('atp-'+name+'-page').hidden,name);
+   assert(await mp.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),name+' mobile overflow');
   }
   // Keep all GA4 network calls local/mocked, test exact historical event identity and dedupe.
   const ga=await browser.newContext();contexts.push(ga);

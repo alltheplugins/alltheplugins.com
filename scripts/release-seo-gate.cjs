@@ -70,7 +70,7 @@ for(const f of files){
  assert(records.every(k=>keys.includes(k)),f+' unsupported platform/format/architecture');
  if(established.includes(slug)) equal(records,keys,f+' missing existing platform');
 }
-const expected=['robots.txt','sitemap.xml','assets/seo-app.js','assets/seo-catalog-data.js',...slugs.flatMap(s=>['plugins/'+s+'/index.html','assets/seo-images/'+s+'.png'])];
+const expected=['about/index.html','contribute/index.html','robots.txt','sitemap.xml','assets/seo-app.js','assets/seo-catalog-data.js',...slugs.flatMap(s=>['plugins/'+s+'/index.html','assets/seo-images/'+s+'.png'])];
 function snapshot(){
  const out={};
  for(const p of expected) if(fs.existsSync(path.join(root,p))) out[p]=hash(fs.readFileSync(path.join(root,p)));
@@ -92,4 +92,4 @@ if(!prepare)assert.deepEqual(before,built,'Generated pages are stale. Run seo:pr
 run('build-seo-pages.cjs');
 assert.deepEqual(snapshot(),built,'Non-reproducible generated artifacts');
 run('check-seo-pages.cjs');
-console.log('ATP SEO RELEASE GATE PASS: '+slugs.length+' products, '+(slugs.length+2)+' sitemap URLs, '+files.length+' update manifests, '+expected.length+' reproducible generated artifacts, paired release commit '+lock.commit+', README SHA256 '+hash(catalogBytes));
+console.log('ATP SEO RELEASE GATE PASS: '+slugs.length+' products, '+(slugs.length+4)+' sitemap URLs, '+files.length+' update manifests, '+expected.length+' reproducible generated artifacts, paired release commit '+lock.commit+', README SHA256 '+hash(catalogBytes));
